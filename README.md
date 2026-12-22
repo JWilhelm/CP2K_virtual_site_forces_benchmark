@@ -1,14 +1,14 @@
 # CP2K: forces of molecules with a virtual site on several MPI ranks
 
-Benchmark for the CP2K pull request "Virtual sites: same forces on all MPI ranks" (CP2K issue 2718).
+Benchmark for the CP2K pull request "Virtual sites: correct printed forces on more than one MPI rank" (CP2K issue 2718).
 
 A virtual site is a particle without mass whose position follows three atoms of its molecule, e.g. the charge site M of
 TIP4P water (`&MOTION &CONSTRAINT &VIRTUAL_SITE`). After every force calculation CP2K moves the force on the virtual
 site to these three atoms. In the current CP2K master every MPI rank does this only for the molecules assigned to it,
 although every rank holds the forces on all atoms. The forces that CP2K prints (trajectory file of the forces,
 `FORCE_EVAL / PRINT / FORCES`) are those of the first rank: for all molecules of the other ranks the force on the
-virtual site is still on the virtual site and missing on the three atoms. The trajectory itself is not affected,
-because every rank moves only its own atoms.
+virtual site is still on the virtual site and missing on the three atoms. The MD trajectory itself is not affected,
+because the integrator on every rank uses only the forces on its own atoms.
 
 ## Test set
 
@@ -46,9 +46,10 @@ All 30 runs with several MPI ranks (10 cases with 2, 4 and 8 ranks):
 | largest force difference at the first MD step | 3.7 eV/Å | 0 |
 
 The six runs that do not agree at all MD steps are the two tight-binding regtests (`fhpot`, `ghost_md`) with 2, 4 and 8
-ranks. There the trajectory itself depends slightly on the number of MPI ranks, in both builds alike (positions differ
-by up to 2·10⁻⁵ Å after 10 steps, because the SCF is converged to 10⁻⁸ only), so the forces of later steps differ by up
-to 0.1 meV/Å. At the first MD step, where the positions are identical, they agree. With the current master the
+ranks. There the positions depend slightly on the number of MPI ranks, in both builds alike (by up to 2·10⁻⁵ Å after 10
+steps), so the forces of later steps differ by up to 0.1 meV/Å. At the first MD step, where the positions are identical,
+they agree. The cause is not the virtual-site code but the pair potential between the virtual sites of these two inputs
+(`&XTB &NONBONDED &GENPOT`), whose force comes from a numerical derivative (separate issue). With the current master the
 difference in these two cases is 1.1 and 3.1 eV/Å.
 
 The positions of the classical cases are identical for all numbers of MPI ranks in both builds: the trajectory was
