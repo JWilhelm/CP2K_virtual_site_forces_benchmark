@@ -1,0 +1,1522 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               4
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 11:12:04.883
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login5
+ **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2080205
+  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
+                                           /39_gw_p44/0102_common_runs_speed/vsi
+                                           te_forces/cases/regtest_H2OandI-dangc
+                                           hang/current_master/np4
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   b7eaf01ad5
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 00:03:50
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/build
+ CP2K| Program executable     /scratch/hpc-prf-dyncrys/eprop2d1_Jan/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master_install/bin/cp2k.
+ CP2K|                        psmp
+ CP2K| Data directory path    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                             regtest_H2OandI-dangchang.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                          wandI.xyz
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                          H2OandI-dangchang
+ GLOBAL| Run type                                                             MD
+ GLOBAL| FFT library                                                        FFTW
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             4
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527666912     527666912     527666912     527666912
+ MEMORY| MemFree             353508500     353508500     353508500     353508500
+ MEMORY| Buffers               1026736       1026736       1026736       1026736
+ MEMORY| Cached               78485512      78485512      78485512      78485512
+ MEMORY| Slab                 45335960      45335960      45335960      45335960
+ MEMORY| SReclaimable         22140340      22140340      22140340      22140340
+ MEMORY| MemLikelyFree       447700200     447700200     447700200     447700200
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                              EWALD
+ EWALD| Enabled Multipole Method
+ EWALD| Max Term in Multipole Expansion :                                 DIPOLE
+ EWALD| Max number Iterations for IPOL :                                 100
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.3000
+ EWALD| Real Space Cutoff [          ANGSTROM]                           11.2464
+ EWALD| G-space max. Miller index                         25        25        25
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (OW) -> OVERWRITING                                                   ***
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (HW) -> OVERWRITING                                                   ***
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (MW) -> OVERWRITING                                                   ***
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (I) -> OVERWRITING                                                    ***
+
+
+ FORCEFIELD| Total charge of the classical system:                 -1.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 10 splines for NONBONDED14 interactions 
+              Due to 4 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6  ...7  ...8  ...9  ...10
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 10 splines for NONBONDED interactions 
+              Due to 4 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6  ...7  ...8  ...9  ...10
+ SPLINE_INFO| Number of unique splines computed:            5
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 1 ***
+ *** and 4 is only 0.211 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 5 ***
+ *** and 8 is only 0.210 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 9 ***
+ *** and 12 is only 0.214 angstrom and thus smaller than the threshold of  ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 13 and 16 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 17 and 20 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 21 and 24 is only 0.209 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 25 and 28 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 29 and 32 is only 0.210 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 33 and 36 is only 0.212 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 37 and 40 is only 0.214 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 41 and 44 is only 0.212 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 45 and 48 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 49 and 52 is only 0.211 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 53 and 56 is only 0.212 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 57 and 60 is only 0.211 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 61 and 64 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 65 and 68 is only 0.212 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 69 and 72 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 73 and 76 is only 0.211 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 77 and 80 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 81 and 84 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 85 and 88 is only 0.212 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 89 and 92 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 93 and 96 is only 0.213 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms   ***
+ *** 97 and 100 is only 0.212 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                     ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 101 and 104 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 105 and 108 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 109 and 112 is only 0.215 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 113 and 116 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 117 and 120 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 121 and 124 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 125 and 128 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 129 and 132 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 133 and 136 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 137 and 140 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 141 and 144 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 145 and 148 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 149 and 152 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 153 and 156 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 157 and 160 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 161 and 164 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 165 and 168 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 169 and 172 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 173 and 176 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 177 and 180 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 181 and 184 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 185 and 188 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 189 and 192 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 193 and 196 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 197 and 200 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 201 and 204 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 205 and 208 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 209 and 212 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 213 and 216 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 217 and 220 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 221 and 224 is only 0.209 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 225 and 228 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 229 and 232 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 233 and 236 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 237 and 240 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 241 and 244 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 245 and 248 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 249 and 252 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 253 and 256 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 257 and 260 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 261 and 264 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 265 and 268 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 269 and 272 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 273 and 276 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 277 and 280 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 281 and 284 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 285 and 288 is only 0.209 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 289 and 292 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 293 and 296 is only 0.209 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 297 and 300 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 301 and 304 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 305 and 308 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 309 and 312 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 313 and 316 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 317 and 320 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 321 and 324 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 325 and 328 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 329 and 332 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 333 and 336 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 337 and 340 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 341 and 344 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 345 and 348 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 349 and 352 is only 0.215 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 353 and 356 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 357 and 360 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 361 and 364 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 365 and 368 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 369 and 372 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 373 and 376 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 377 and 380 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 381 and 384 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 385 and 388 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 389 and 392 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 393 and 396 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 397 and 400 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 401 and 404 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 405 and 408 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 409 and 412 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 413 and 416 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 417 and 420 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 421 and 424 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 425 and 428 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 429 and 432 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 433 and 436 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 437 and 440 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 441 and 444 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 445 and 448 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 449 and 452 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 453 and 456 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 457 and 460 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 461 and 464 is only 0.208 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 465 and 468 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 469 and 472 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 473 and 476 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 477 and 480 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 481 and 484 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 485 and 488 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 489 and 492 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 493 and 496 is only 0.209 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 497 and 500 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 501 and 504 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 505 and 508 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 509 and 512 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 513 and 516 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 517 and 520 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 521 and 524 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 525 and 528 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 529 and 532 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 533 and 536 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 537 and 540 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 541 and 544 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 545 and 548 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 549 and 552 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 553 and 556 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 557 and 560 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 561 and 564 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 565 and 568 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 569 and 572 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 573 and 576 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 577 and 580 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 581 and 584 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 585 and 588 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 589 and 592 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 593 and 596 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 597 and 600 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 601 and 604 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 605 and 608 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 609 and 612 is only 0.209 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 613 and 616 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 617 and 620 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 621 and 624 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 625 and 628 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 629 and 632 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 633 and 636 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 637 and 640 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 641 and 644 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 645 and 648 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 649 and 652 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 653 and 656 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 657 and 660 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 661 and 664 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 665 and 668 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 669 and 672 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 673 and 676 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 677 and 680 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 681 and 684 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 685 and 688 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 689 and 692 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 693 and 696 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 697 and 700 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 701 and 704 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 705 and 708 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 709 and 712 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 713 and 716 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 717 and 720 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 721 and 724 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 725 and 728 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 729 and 732 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 733 and 736 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 737 and 740 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 741 and 744 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 745 and 748 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 749 and 752 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 753 and 756 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 757 and 760 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 761 and 764 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 765 and 768 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 769 and 772 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 773 and 776 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 777 and 780 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 781 and 784 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 785 and 788 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 789 and 792 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 793 and 796 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 797 and 800 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 801 and 804 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 805 and 808 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 809 and 812 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 813 and 816 is only 0.210 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 817 and 820 is only 0.214 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 821 and 824 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 825 and 828 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 829 and 832 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 833 and 836 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 837 and 840 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 841 and 844 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 845 and 848 is only 0.212 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 849 and 852 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 853 and 856 is only 0.213 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 857 and 860 is only 0.211 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                       NVE
+ MD_PAR| Number of time steps                                                  1
+ MD_PAR| Time step [fs]                                                 1.000000
+ MD_PAR| Temperature [K]                                              300.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Constraints activated
+ MD_PAR| Tolerance for shake                                            0.000000
+ MD_PAR| Print MD information every                                    1 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates          1                      H2OandI-dangchang-pos-1.xyz
+ MD_PAR| Velocities           1                      H2OandI-dangchang-vel-1.xyz
+ MD_PAR| Energies             1                         H2OandI-dangchang-1.ener
+ MD_PAR| Dump                20                      H2OandI-dangchang-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.39571464830E+09   1.48111412870E+09   1.51194971622E+09
+ ROT|      x             -0.509955937390     -0.791278195831     -0.337377768567
+ ROT|      y              0.564907748615     -0.603842351439      0.562364339342
+ ROT|      z             -0.648709624929      0.096193718150      0.754932176498
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                        861
+ DOF| Number of intramolecular constraints                                  1290
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    3
+ DOF| Degrees of freedom                                                    1290
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                      300.000000
+ MD_VEL| COM velocity             0.0000000000    -0.0000000000     0.0000000000
+
+ POL_SCF|Method: self-consistent
+ POL_SCF|   Iteration       Conv.               Electrostatic & Induction Energy
+    POL_SCF|         1     0.319277E-01                            28.5848839076
+    POL_SCF|         2     0.856913E-02                            26.7361373659
+    POL_SCF|         3     0.253440E-02                            26.3347734265
+    POL_SCF|         4     0.105179E-02                            26.1874029054
+    POL_SCF|         5     0.372736E-03                            26.1586743116
+    POL_SCF|         6     0.245415E-03                            26.1437568269
+    POL_SCF|         7     0.879818E-04                            26.1414816591
+    POL_SCF|         8     0.713461E-04                            26.1393005166
+    POL_SCF|         9     0.252790E-04                            26.1390662647
+    POL_SCF|        10     0.222118E-04                            26.1386227596
+    POL_SCF|        11     0.814896E-05                            26.1385887570
+    POL_SCF|        12     0.719563E-05                            26.1384791352
+    POL_SCF|        13     0.282874E-05                            26.1384736787
+    POL_SCF|        14     0.239922E-05                            26.1384437982
+    POL_SCF|        15     0.102074E-05                            26.1384433758
+    POL_SCF|        16     0.817572E-06                            26.1384347734
+    POL_SCF| Self-consistent Polarization achieved.
+    POL_SCF|     Final                                             26.1384308821
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -3.164882624800931
+
+ MD_VEL| Re-Initializing velocities after applying constraints
+ MD_VEL| Initial temperature [K]                                      300.000000
+ MD_VEL| COM velocity             0.0000000000    -0.0000000000    -0.0000000000
+
+ POL_SCF|Method: self-consistent
+ POL_SCF|   Iteration       Conv.               Electrostatic & Induction Energy
+    POL_SCF|         1     0.250089E-02                            26.5234918898
+    POL_SCF|         2     0.606373E-03                            26.6406108768
+    POL_SCF|         3     0.184885E-03                            26.6611692143
+    POL_SCF|         4     0.805683E-04                            26.6683792612
+    POL_SCF|         5     0.294068E-04                            26.6698993490
+    POL_SCF|         6     0.188505E-04                            26.6705787740
+    POL_SCF|         7     0.726580E-05                            26.6707356042
+    POL_SCF|         8     0.553454E-05                            26.6708298857
+    POL_SCF|         9     0.226810E-05                            26.6708554716
+    POL_SCF|        10     0.177832E-05                            26.6708737833
+    POL_SCF|        11     0.783604E-06                            26.6708795889
+    POL_SCF| Self-consistent Polarization achieved.
+    POL_SCF|     Final                                             26.6708879656
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -2.622676592430811
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                          -0.262267659243E+01
+ MD_INI| Kinetic energy [hartree]                             0.612778768926E+00
+ MD_INI| Temperature [K]                                              300.000000
+ MD_INI| Cell volume [bohr^3]                                 4.356900274360E+04
+ MD_INI| Cell volume [ang^3]                                  6.456260016030E+03
+ MD_INI| Cell lengths [bohr]      3.51878344E+01  3.51878344E+01  3.51878344E+01
+ MD_INI| Cell lengths [ang]       1.86206000E+01  1.86206000E+01  1.86206000E+01
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+ -------------------------
+ MD STEP:            1 / 1
+ -------------------------
+
+ POL_SCF|Method: self-consistent
+ POL_SCF|   Iteration       Conv.               Electrostatic & Induction Energy
+    POL_SCF|         1     0.582352E-03                            26.6750561607
+    POL_SCF|         2     0.156129E-03                            26.6759854533
+    POL_SCF|         3     0.549432E-04                            26.6762758808
+    POL_SCF|         4     0.221679E-04                            26.6763857466
+    POL_SCF|         5     0.941512E-05                            26.6764323380
+    POL_SCF|         6     0.451389E-05                            26.6764597627
+    POL_SCF|         7     0.217822E-05                            26.6764680862
+    POL_SCF|         8     0.118165E-05                            26.6764759942
+    POL_SCF|         9     0.626153E-06                            26.6764775298
+    POL_SCF| Self-consistent Polarization achieved.
+    POL_SCF|     Final                                             26.6764814828
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -2.649722647364674
+
+ MD| ***************************************************************************
+ MD| Step number                                                               1
+ MD| Time [fs]                                                          1.000000
+ MD| Conserved quantity [hartree]                            -0.201061438907E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.761970             0.761970
+ MD| Energy drift per atom [K]          -0.262802832616E+00   0.000000000000E+00
+ MD| Potential energy [hartree]         -0.264972264736E+01  -0.264972264736E+01
+ MD| Kinetic energy [hartree]            0.639108258295E+00   0.639108258295E+00
+ MD| Temperature [K]                             312.890210           312.890210
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     364
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 364
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Bcast             1303                 341740.
+ MP_Allreduce          670                   8014.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ A. Heinecke, G. Henry, M. Hutchinson, H. Pabst.
+ Proceedings of Intl. Supercomputing Conference, 981-991 (2016).
+ LIBXSMM: Accelerating Small Matrix Multiplications by Runtime Code Generation.
+ https://doi.org/10.1109/SC.2016.83
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ A. Marek, V. Blum, R. Johanni, V. Havu, B. Lang, T. Auckenthaler, A. Heinecke, 
+ H. Bungartz, H. Lederer.
+ J. Phys. Condens. Matter 26, 213201 (2014).
+ The ELPA library: scalable parallel eigenvalue solutions for electronic 
+ structure theory and computational science.
+ https://doi.org/10.1088/0953-8984/26/21/213201
+
+ T. Laino, J. Hutter.
+ J. Chem. Phys. 129, 074102 (2008).
+ Notes on "Ewald summation of electrostatic multipole interactions up to 
+ quadrupolar level [J. Chem. Phys. 119, 7471 (2003)].
+ https://doi.org/10.1063/1.2970887
+
+ M. Frigo, S. G. Johnson.
+ Proc. IEEE 93, 216-231 (2005).
+ The design and implementation of FFTW3.
+ https://doi.org/10.1109/JPROC.2004.840301
+
+ A. Aguado, P. A. Madden.
+ J. Chem. Phys. 119, 7471-7483 (2003).
+ Ewald summation of electrostatic multipole interactions up to the quadrupolar 
+ level.
+ https://doi.org/10.1063/1.1605941
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.004    0.005    1.730    1.730
+ qs_mol_dyn_low                       1  2.0    0.003    0.003    1.363    1.380
+ fist_calc_energy_force               3  3.7    0.000    0.000    1.316    1.316
+ fist_pol_evaluate_sc                 3  4.7    0.000    0.001    1.266    1.267
+ eval_pol_ewald                      39  5.7    0.000    0.000    1.265    1.266
+ ewald_multipole_evaluate            39  6.7    0.002    0.002    1.265    1.266
+ ewald_multipole_LR                  39  7.7    0.647    0.654    0.697    0.712
+ ewald_multipole_SR                  39  7.7    0.552    0.590    0.552    0.590
+ setup_velocities                     1  3.0    0.000    0.000    0.589    0.589
+ velocity_verlet                      1  3.0    0.001    0.001    0.356    0.362
+ fist_create_force_env                1  2.0    0.000    0.000    0.342    0.343
+ fist_init                            1  3.0    0.000    0.000    0.342    0.343
+ topology_control                     1  4.0    0.000    0.000    0.318    0.319
+ connectivity_control                 1  5.0    0.001    0.001    0.308    0.309
+ read_topology_psf                  216  6.0    0.051    0.117    0.306    0.307
+ parser_read_line                  4097  7.2    0.001    0.001    0.259    0.282
+ parser_read_line_low               217  8.0    0.018    0.046    0.258    0.281
+ broadcast_input_information        217  9.0    0.061    0.078    0.240    0.272
+ mp_bcast_am_src                    217 10.0    0.128    0.163    0.128    0.163
+ mp_sum_d                           786  5.0    0.056    0.082    0.056    0.082
+ mp_bcast_i_src                     868 10.0    0.046    0.076    0.046    0.076
+ md_write_output                      2  3.5    0.006    0.023    0.009    0.035
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 219
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 11:12:08.632
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2login5
+ **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2080205
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
+                                           /39_gw_p44/0102_common_runs_speed/vsi
+                                           te_forces/cases/regtest_H2OandI-dangc
+                                           hang/current_master/np4

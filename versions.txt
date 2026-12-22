@@ -1,0 +1,3 @@
+current_master: CP2K commit b7eaf01ad5099bfe5b859f1164c30fc5c969a620 (21 Dec 2026)
+pull_request:   the same commit with the change of the pull request in src/constraint_vsite.F (patch_as_built.diff)
+Build: GCC 14.3.0, Open MPI 5.0.8, OpenBLAS 0.3.30, psmp, on Noctua 2 (PC2 Paderborn). Runs: 1, 2, 4 and 8 MPI ranks, 1 OpenMP thread.

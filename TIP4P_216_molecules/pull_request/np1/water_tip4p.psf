@@ -1,0 +1,1227 @@
+PSF EXT
+
+         1 !NTITLE
+   TIP4P water
+
+       864 !NATOM
+         1 MOL1     1        TIP      OW      OW       0.000000        15.999           0
+         2 MOL1     1        TIP      HW      HW       0.520000         1.008           0
+         3 MOL1     1        TIP      HW      HW       0.520000         1.008           0
+         4 MOL1     1        TIP      MW      MW      -1.040000         0.000           0
+         5 MOL1     2        TIP      OW      OW       0.000000        15.999           0
+         6 MOL1     2        TIP      HW      HW       0.520000         1.008           0
+         7 MOL1     2        TIP      HW      HW       0.520000         1.008           0
+         8 MOL1     2        TIP      MW      MW      -1.040000         0.000           0
+         9 MOL1     3        TIP      OW      OW       0.000000        15.999           0
+        10 MOL1     3        TIP      HW      HW       0.520000         1.008           0
+        11 MOL1     3        TIP      HW      HW       0.520000         1.008           0
+        12 MOL1     3        TIP      MW      MW      -1.040000         0.000           0
+        13 MOL1     4        TIP      OW      OW       0.000000        15.999           0
+        14 MOL1     4        TIP      HW      HW       0.520000         1.008           0
+        15 MOL1     4        TIP      HW      HW       0.520000         1.008           0
+        16 MOL1     4        TIP      MW      MW      -1.040000         0.000           0
+        17 MOL1     5        TIP      OW      OW       0.000000        15.999           0
+        18 MOL1     5        TIP      HW      HW       0.520000         1.008           0
+        19 MOL1     5        TIP      HW      HW       0.520000         1.008           0
+        20 MOL1     5        TIP      MW      MW      -1.040000         0.000           0
+        21 MOL1     6        TIP      OW      OW       0.000000        15.999           0
+        22 MOL1     6        TIP      HW      HW       0.520000         1.008           0
+        23 MOL1     6        TIP      HW      HW       0.520000         1.008           0
+        24 MOL1     6        TIP      MW      MW      -1.040000         0.000           0
+        25 MOL1     7        TIP      OW      OW       0.000000        15.999           0
+        26 MOL1     7        TIP      HW      HW       0.520000         1.008           0
+        27 MOL1     7        TIP      HW      HW       0.520000         1.008           0
+        28 MOL1     7        TIP      MW      MW      -1.040000         0.000           0
+        29 MOL1     8        TIP      OW      OW       0.000000        15.999           0
+        30 MOL1     8        TIP      HW      HW       0.520000         1.008           0
+        31 MOL1     8        TIP      HW      HW       0.520000         1.008           0
+        32 MOL1     8        TIP      MW      MW      -1.040000         0.000           0
+        33 MOL1     9        TIP      OW      OW       0.000000        15.999           0
+        34 MOL1     9        TIP      HW      HW       0.520000         1.008           0
+        35 MOL1     9        TIP      HW      HW       0.520000         1.008           0
+        36 MOL1     9        TIP      MW      MW      -1.040000         0.000           0
+        37 MOL1     10       TIP      OW      OW       0.000000        15.999           0
+        38 MOL1     10       TIP      HW      HW       0.520000         1.008           0
+        39 MOL1     10       TIP      HW      HW       0.520000         1.008           0
+        40 MOL1     10       TIP      MW      MW      -1.040000         0.000           0
+        41 MOL1     11       TIP      OW      OW       0.000000        15.999           0
+        42 MOL1     11       TIP      HW      HW       0.520000         1.008           0
+        43 MOL1     11       TIP      HW      HW       0.520000         1.008           0
+        44 MOL1     11       TIP      MW      MW      -1.040000         0.000           0
+        45 MOL1     12       TIP      OW      OW       0.000000        15.999           0
+        46 MOL1     12       TIP      HW      HW       0.520000         1.008           0
+        47 MOL1     12       TIP      HW      HW       0.520000         1.008           0
+        48 MOL1     12       TIP      MW      MW      -1.040000         0.000           0
+        49 MOL1     13       TIP      OW      OW       0.000000        15.999           0
+        50 MOL1     13       TIP      HW      HW       0.520000         1.008           0
+        51 MOL1     13       TIP      HW      HW       0.520000         1.008           0
+        52 MOL1     13       TIP      MW      MW      -1.040000         0.000           0
+        53 MOL1     14       TIP      OW      OW       0.000000        15.999           0
+        54 MOL1     14       TIP      HW      HW       0.520000         1.008           0
+        55 MOL1     14       TIP      HW      HW       0.520000         1.008           0
+        56 MOL1     14       TIP      MW      MW      -1.040000         0.000           0
+        57 MOL1     15       TIP      OW      OW       0.000000        15.999           0
+        58 MOL1     15       TIP      HW      HW       0.520000         1.008           0
+        59 MOL1     15       TIP      HW      HW       0.520000         1.008           0
+        60 MOL1     15       TIP      MW      MW      -1.040000         0.000           0
+        61 MOL1     16       TIP      OW      OW       0.000000        15.999           0
+        62 MOL1     16       TIP      HW      HW       0.520000         1.008           0
+        63 MOL1     16       TIP      HW      HW       0.520000         1.008           0
+        64 MOL1     16       TIP      MW      MW      -1.040000         0.000           0
+        65 MOL1     17       TIP      OW      OW       0.000000        15.999           0
+        66 MOL1     17       TIP      HW      HW       0.520000         1.008           0
+        67 MOL1     17       TIP      HW      HW       0.520000         1.008           0
+        68 MOL1     17       TIP      MW      MW      -1.040000         0.000           0
+        69 MOL1     18       TIP      OW      OW       0.000000        15.999           0
+        70 MOL1     18       TIP      HW      HW       0.520000         1.008           0
+        71 MOL1     18       TIP      HW      HW       0.520000         1.008           0
+        72 MOL1     18       TIP      MW      MW      -1.040000         0.000           0
+        73 MOL1     19       TIP      OW      OW       0.000000        15.999           0
+        74 MOL1     19       TIP      HW      HW       0.520000         1.008           0
+        75 MOL1     19       TIP      HW      HW       0.520000         1.008           0
+        76 MOL1     19       TIP      MW      MW      -1.040000         0.000           0
+        77 MOL1     20       TIP      OW      OW       0.000000        15.999           0
+        78 MOL1     20       TIP      HW      HW       0.520000         1.008           0
+        79 MOL1     20       TIP      HW      HW       0.520000         1.008           0
+        80 MOL1     20       TIP      MW      MW      -1.040000         0.000           0
+        81 MOL1     21       TIP      OW      OW       0.000000        15.999           0
+        82 MOL1     21       TIP      HW      HW       0.520000         1.008           0
+        83 MOL1     21       TIP      HW      HW       0.520000         1.008           0
+        84 MOL1     21       TIP      MW      MW      -1.040000         0.000           0
+        85 MOL1     22       TIP      OW      OW       0.000000        15.999           0
+        86 MOL1     22       TIP      HW      HW       0.520000         1.008           0
+        87 MOL1     22       TIP      HW      HW       0.520000         1.008           0
+        88 MOL1     22       TIP      MW      MW      -1.040000         0.000           0
+        89 MOL1     23       TIP      OW      OW       0.000000        15.999           0
+        90 MOL1     23       TIP      HW      HW       0.520000         1.008           0
+        91 MOL1     23       TIP      HW      HW       0.520000         1.008           0
+        92 MOL1     23       TIP      MW      MW      -1.040000         0.000           0
+        93 MOL1     24       TIP      OW      OW       0.000000        15.999           0
+        94 MOL1     24       TIP      HW      HW       0.520000         1.008           0
+        95 MOL1     24       TIP      HW      HW       0.520000         1.008           0
+        96 MOL1     24       TIP      MW      MW      -1.040000         0.000           0
+        97 MOL1     25       TIP      OW      OW       0.000000        15.999           0
+        98 MOL1     25       TIP      HW      HW       0.520000         1.008           0
+        99 MOL1     25       TIP      HW      HW       0.520000         1.008           0
+       100 MOL1     25       TIP      MW      MW      -1.040000         0.000           0
+       101 MOL1     26       TIP      OW      OW       0.000000        15.999           0
+       102 MOL1     26       TIP      HW      HW       0.520000         1.008           0
+       103 MOL1     26       TIP      HW      HW       0.520000         1.008           0
+       104 MOL1     26       TIP      MW      MW      -1.040000         0.000           0
+       105 MOL1     27       TIP      OW      OW       0.000000        15.999           0
+       106 MOL1     27       TIP      HW      HW       0.520000         1.008           0
+       107 MOL1     27       TIP      HW      HW       0.520000         1.008           0
+       108 MOL1     27       TIP      MW      MW      -1.040000         0.000           0
+       109 MOL1     28       TIP      OW      OW       0.000000        15.999           0
+       110 MOL1     28       TIP      HW      HW       0.520000         1.008           0
+       111 MOL1     28       TIP      HW      HW       0.520000         1.008           0
+       112 MOL1     28       TIP      MW      MW      -1.040000         0.000           0
+       113 MOL1     29       TIP      OW      OW       0.000000        15.999           0
+       114 MOL1     29       TIP      HW      HW       0.520000         1.008           0
+       115 MOL1     29       TIP      HW      HW       0.520000         1.008           0
+       116 MOL1     29       TIP      MW      MW      -1.040000         0.000           0
+       117 MOL1     30       TIP      OW      OW       0.000000        15.999           0
+       118 MOL1     30       TIP      HW      HW       0.520000         1.008           0
+       119 MOL1     30       TIP      HW      HW       0.520000         1.008           0
+       120 MOL1     30       TIP      MW      MW      -1.040000         0.000           0
+       121 MOL1     31       TIP      OW      OW       0.000000        15.999           0
+       122 MOL1     31       TIP      HW      HW       0.520000         1.008           0
+       123 MOL1     31       TIP      HW      HW       0.520000         1.008           0
+       124 MOL1     31       TIP      MW      MW      -1.040000         0.000           0
+       125 MOL1     32       TIP      OW      OW       0.000000        15.999           0
+       126 MOL1     32       TIP      HW      HW       0.520000         1.008           0
+       127 MOL1     32       TIP      HW      HW       0.520000         1.008           0
+       128 MOL1     32       TIP      MW      MW      -1.040000         0.000           0
+       129 MOL1     33       TIP      OW      OW       0.000000        15.999           0
+       130 MOL1     33       TIP      HW      HW       0.520000         1.008           0
+       131 MOL1     33       TIP      HW      HW       0.520000         1.008           0
+       132 MOL1     33       TIP      MW      MW      -1.040000         0.000           0
+       133 MOL1     34       TIP      OW      OW       0.000000        15.999           0
+       134 MOL1     34       TIP      HW      HW       0.520000         1.008           0
+       135 MOL1     34       TIP      HW      HW       0.520000         1.008           0
+       136 MOL1     34       TIP      MW      MW      -1.040000         0.000           0
+       137 MOL1     35       TIP      OW      OW       0.000000        15.999           0
+       138 MOL1     35       TIP      HW      HW       0.520000         1.008           0
+       139 MOL1     35       TIP      HW      HW       0.520000         1.008           0
+       140 MOL1     35       TIP      MW      MW      -1.040000         0.000           0
+       141 MOL1     36       TIP      OW      OW       0.000000        15.999           0
+       142 MOL1     36       TIP      HW      HW       0.520000         1.008           0
+       143 MOL1     36       TIP      HW      HW       0.520000         1.008           0
+       144 MOL1     36       TIP      MW      MW      -1.040000         0.000           0
+       145 MOL1     37       TIP      OW      OW       0.000000        15.999           0
+       146 MOL1     37       TIP      HW      HW       0.520000         1.008           0
+       147 MOL1     37       TIP      HW      HW       0.520000         1.008           0
+       148 MOL1     37       TIP      MW      MW      -1.040000         0.000           0
+       149 MOL1     38       TIP      OW      OW       0.000000        15.999           0
+       150 MOL1     38       TIP      HW      HW       0.520000         1.008           0
+       151 MOL1     38       TIP      HW      HW       0.520000         1.008           0
+       152 MOL1     38       TIP      MW      MW      -1.040000         0.000           0
+       153 MOL1     39       TIP      OW      OW       0.000000        15.999           0
+       154 MOL1     39       TIP      HW      HW       0.520000         1.008           0
+       155 MOL1     39       TIP      HW      HW       0.520000         1.008           0
+       156 MOL1     39       TIP      MW      MW      -1.040000         0.000           0
+       157 MOL1     40       TIP      OW      OW       0.000000        15.999           0
+       158 MOL1     40       TIP      HW      HW       0.520000         1.008           0
+       159 MOL1     40       TIP      HW      HW       0.520000         1.008           0
+       160 MOL1     40       TIP      MW      MW      -1.040000         0.000           0
+       161 MOL1     41       TIP      OW      OW       0.000000        15.999           0
+       162 MOL1     41       TIP      HW      HW       0.520000         1.008           0
+       163 MOL1     41       TIP      HW      HW       0.520000         1.008           0
+       164 MOL1     41       TIP      MW      MW      -1.040000         0.000           0
+       165 MOL1     42       TIP      OW      OW       0.000000        15.999           0
+       166 MOL1     42       TIP      HW      HW       0.520000         1.008           0
+       167 MOL1     42       TIP      HW      HW       0.520000         1.008           0
+       168 MOL1     42       TIP      MW      MW      -1.040000         0.000           0
+       169 MOL1     43       TIP      OW      OW       0.000000        15.999           0
+       170 MOL1     43       TIP      HW      HW       0.520000         1.008           0
+       171 MOL1     43       TIP      HW      HW       0.520000         1.008           0
+       172 MOL1     43       TIP      MW      MW      -1.040000         0.000           0
+       173 MOL1     44       TIP      OW      OW       0.000000        15.999           0
+       174 MOL1     44       TIP      HW      HW       0.520000         1.008           0
+       175 MOL1     44       TIP      HW      HW       0.520000         1.008           0
+       176 MOL1     44       TIP      MW      MW      -1.040000         0.000           0
+       177 MOL1     45       TIP      OW      OW       0.000000        15.999           0
+       178 MOL1     45       TIP      HW      HW       0.520000         1.008           0
+       179 MOL1     45       TIP      HW      HW       0.520000         1.008           0
+       180 MOL1     45       TIP      MW      MW      -1.040000         0.000           0
+       181 MOL1     46       TIP      OW      OW       0.000000        15.999           0
+       182 MOL1     46       TIP      HW      HW       0.520000         1.008           0
+       183 MOL1     46       TIP      HW      HW       0.520000         1.008           0
+       184 MOL1     46       TIP      MW      MW      -1.040000         0.000           0
+       185 MOL1     47       TIP      OW      OW       0.000000        15.999           0
+       186 MOL1     47       TIP      HW      HW       0.520000         1.008           0
+       187 MOL1     47       TIP      HW      HW       0.520000         1.008           0
+       188 MOL1     47       TIP      MW      MW      -1.040000         0.000           0
+       189 MOL1     48       TIP      OW      OW       0.000000        15.999           0
+       190 MOL1     48       TIP      HW      HW       0.520000         1.008           0
+       191 MOL1     48       TIP      HW      HW       0.520000         1.008           0
+       192 MOL1     48       TIP      MW      MW      -1.040000         0.000           0
+       193 MOL1     49       TIP      OW      OW       0.000000        15.999           0
+       194 MOL1     49       TIP      HW      HW       0.520000         1.008           0
+       195 MOL1     49       TIP      HW      HW       0.520000         1.008           0
+       196 MOL1     49       TIP      MW      MW      -1.040000         0.000           0
+       197 MOL1     50       TIP      OW      OW       0.000000        15.999           0
+       198 MOL1     50       TIP      HW      HW       0.520000         1.008           0
+       199 MOL1     50       TIP      HW      HW       0.520000         1.008           0
+       200 MOL1     50       TIP      MW      MW      -1.040000         0.000           0
+       201 MOL1     51       TIP      OW      OW       0.000000        15.999           0
+       202 MOL1     51       TIP      HW      HW       0.520000         1.008           0
+       203 MOL1     51       TIP      HW      HW       0.520000         1.008           0
+       204 MOL1     51       TIP      MW      MW      -1.040000         0.000           0
+       205 MOL1     52       TIP      OW      OW       0.000000        15.999           0
+       206 MOL1     52       TIP      HW      HW       0.520000         1.008           0
+       207 MOL1     52       TIP      HW      HW       0.520000         1.008           0
+       208 MOL1     52       TIP      MW      MW      -1.040000         0.000           0
+       209 MOL1     53       TIP      OW      OW       0.000000        15.999           0
+       210 MOL1     53       TIP      HW      HW       0.520000         1.008           0
+       211 MOL1     53       TIP      HW      HW       0.520000         1.008           0
+       212 MOL1     53       TIP      MW      MW      -1.040000         0.000           0
+       213 MOL1     54       TIP      OW      OW       0.000000        15.999           0
+       214 MOL1     54       TIP      HW      HW       0.520000         1.008           0
+       215 MOL1     54       TIP      HW      HW       0.520000         1.008           0
+       216 MOL1     54       TIP      MW      MW      -1.040000         0.000           0
+       217 MOL1     55       TIP      OW      OW       0.000000        15.999           0
+       218 MOL1     55       TIP      HW      HW       0.520000         1.008           0
+       219 MOL1     55       TIP      HW      HW       0.520000         1.008           0
+       220 MOL1     55       TIP      MW      MW      -1.040000         0.000           0
+       221 MOL1     56       TIP      OW      OW       0.000000        15.999           0
+       222 MOL1     56       TIP      HW      HW       0.520000         1.008           0
+       223 MOL1     56       TIP      HW      HW       0.520000         1.008           0
+       224 MOL1     56       TIP      MW      MW      -1.040000         0.000           0
+       225 MOL1     57       TIP      OW      OW       0.000000        15.999           0
+       226 MOL1     57       TIP      HW      HW       0.520000         1.008           0
+       227 MOL1     57       TIP      HW      HW       0.520000         1.008           0
+       228 MOL1     57       TIP      MW      MW      -1.040000         0.000           0
+       229 MOL1     58       TIP      OW      OW       0.000000        15.999           0
+       230 MOL1     58       TIP      HW      HW       0.520000         1.008           0
+       231 MOL1     58       TIP      HW      HW       0.520000         1.008           0
+       232 MOL1     58       TIP      MW      MW      -1.040000         0.000           0
+       233 MOL1     59       TIP      OW      OW       0.000000        15.999           0
+       234 MOL1     59       TIP      HW      HW       0.520000         1.008           0
+       235 MOL1     59       TIP      HW      HW       0.520000         1.008           0
+       236 MOL1     59       TIP      MW      MW      -1.040000         0.000           0
+       237 MOL1     60       TIP      OW      OW       0.000000        15.999           0
+       238 MOL1     60       TIP      HW      HW       0.520000         1.008           0
+       239 MOL1     60       TIP      HW      HW       0.520000         1.008           0
+       240 MOL1     60       TIP      MW      MW      -1.040000         0.000           0
+       241 MOL1     61       TIP      OW      OW       0.000000        15.999           0
+       242 MOL1     61       TIP      HW      HW       0.520000         1.008           0
+       243 MOL1     61       TIP      HW      HW       0.520000         1.008           0
+       244 MOL1     61       TIP      MW      MW      -1.040000         0.000           0
+       245 MOL1     62       TIP      OW      OW       0.000000        15.999           0
+       246 MOL1     62       TIP      HW      HW       0.520000         1.008           0
+       247 MOL1     62       TIP      HW      HW       0.520000         1.008           0
+       248 MOL1     62       TIP      MW      MW      -1.040000         0.000           0
+       249 MOL1     63       TIP      OW      OW       0.000000        15.999           0
+       250 MOL1     63       TIP      HW      HW       0.520000         1.008           0
+       251 MOL1     63       TIP      HW      HW       0.520000         1.008           0
+       252 MOL1     63       TIP      MW      MW      -1.040000         0.000           0
+       253 MOL1     64       TIP      OW      OW       0.000000        15.999           0
+       254 MOL1     64       TIP      HW      HW       0.520000         1.008           0
+       255 MOL1     64       TIP      HW      HW       0.520000         1.008           0
+       256 MOL1     64       TIP      MW      MW      -1.040000         0.000           0
+       257 MOL1     65       TIP      OW      OW       0.000000        15.999           0
+       258 MOL1     65       TIP      HW      HW       0.520000         1.008           0
+       259 MOL1     65       TIP      HW      HW       0.520000         1.008           0
+       260 MOL1     65       TIP      MW      MW      -1.040000         0.000           0
+       261 MOL1     66       TIP      OW      OW       0.000000        15.999           0
+       262 MOL1     66       TIP      HW      HW       0.520000         1.008           0
+       263 MOL1     66       TIP      HW      HW       0.520000         1.008           0
+       264 MOL1     66       TIP      MW      MW      -1.040000         0.000           0
+       265 MOL1     67       TIP      OW      OW       0.000000        15.999           0
+       266 MOL1     67       TIP      HW      HW       0.520000         1.008           0
+       267 MOL1     67       TIP      HW      HW       0.520000         1.008           0
+       268 MOL1     67       TIP      MW      MW      -1.040000         0.000           0
+       269 MOL1     68       TIP      OW      OW       0.000000        15.999           0
+       270 MOL1     68       TIP      HW      HW       0.520000         1.008           0
+       271 MOL1     68       TIP      HW      HW       0.520000         1.008           0
+       272 MOL1     68       TIP      MW      MW      -1.040000         0.000           0
+       273 MOL1     69       TIP      OW      OW       0.000000        15.999           0
+       274 MOL1     69       TIP      HW      HW       0.520000         1.008           0
+       275 MOL1     69       TIP      HW      HW       0.520000         1.008           0
+       276 MOL1     69       TIP      MW      MW      -1.040000         0.000           0
+       277 MOL1     70       TIP      OW      OW       0.000000        15.999           0
+       278 MOL1     70       TIP      HW      HW       0.520000         1.008           0
+       279 MOL1     70       TIP      HW      HW       0.520000         1.008           0
+       280 MOL1     70       TIP      MW      MW      -1.040000         0.000           0
+       281 MOL1     71       TIP      OW      OW       0.000000        15.999           0
+       282 MOL1     71       TIP      HW      HW       0.520000         1.008           0
+       283 MOL1     71       TIP      HW      HW       0.520000         1.008           0
+       284 MOL1     71       TIP      MW      MW      -1.040000         0.000           0
+       285 MOL1     72       TIP      OW      OW       0.000000        15.999           0
+       286 MOL1     72       TIP      HW      HW       0.520000         1.008           0
+       287 MOL1     72       TIP      HW      HW       0.520000         1.008           0
+       288 MOL1     72       TIP      MW      MW      -1.040000         0.000           0
+       289 MOL1     73       TIP      OW      OW       0.000000        15.999           0
+       290 MOL1     73       TIP      HW      HW       0.520000         1.008           0
+       291 MOL1     73       TIP      HW      HW       0.520000         1.008           0
+       292 MOL1     73       TIP      MW      MW      -1.040000         0.000           0
+       293 MOL1     74       TIP      OW      OW       0.000000        15.999           0
+       294 MOL1     74       TIP      HW      HW       0.520000         1.008           0
+       295 MOL1     74       TIP      HW      HW       0.520000         1.008           0
+       296 MOL1     74       TIP      MW      MW      -1.040000         0.000           0
+       297 MOL1     75       TIP      OW      OW       0.000000        15.999           0
+       298 MOL1     75       TIP      HW      HW       0.520000         1.008           0
+       299 MOL1     75       TIP      HW      HW       0.520000         1.008           0
+       300 MOL1     75       TIP      MW      MW      -1.040000         0.000           0
+       301 MOL1     76       TIP      OW      OW       0.000000        15.999           0
+       302 MOL1     76       TIP      HW      HW       0.520000         1.008           0
+       303 MOL1     76       TIP      HW      HW       0.520000         1.008           0
+       304 MOL1     76       TIP      MW      MW      -1.040000         0.000           0
+       305 MOL1     77       TIP      OW      OW       0.000000        15.999           0
+       306 MOL1     77       TIP      HW      HW       0.520000         1.008           0
+       307 MOL1     77       TIP      HW      HW       0.520000         1.008           0
+       308 MOL1     77       TIP      MW      MW      -1.040000         0.000           0
+       309 MOL1     78       TIP      OW      OW       0.000000        15.999           0
+       310 MOL1     78       TIP      HW      HW       0.520000         1.008           0
+       311 MOL1     78       TIP      HW      HW       0.520000         1.008           0
+       312 MOL1     78       TIP      MW      MW      -1.040000         0.000           0
+       313 MOL1     79       TIP      OW      OW       0.000000        15.999           0
+       314 MOL1     79       TIP      HW      HW       0.520000         1.008           0
+       315 MOL1     79       TIP      HW      HW       0.520000         1.008           0
+       316 MOL1     79       TIP      MW      MW      -1.040000         0.000           0
+       317 MOL1     80       TIP      OW      OW       0.000000        15.999           0
+       318 MOL1     80       TIP      HW      HW       0.520000         1.008           0
+       319 MOL1     80       TIP      HW      HW       0.520000         1.008           0
+       320 MOL1     80       TIP      MW      MW      -1.040000         0.000           0
+       321 MOL1     81       TIP      OW      OW       0.000000        15.999           0
+       322 MOL1     81       TIP      HW      HW       0.520000         1.008           0
+       323 MOL1     81       TIP      HW      HW       0.520000         1.008           0
+       324 MOL1     81       TIP      MW      MW      -1.040000         0.000           0
+       325 MOL1     82       TIP      OW      OW       0.000000        15.999           0
+       326 MOL1     82       TIP      HW      HW       0.520000         1.008           0
+       327 MOL1     82       TIP      HW      HW       0.520000         1.008           0
+       328 MOL1     82       TIP      MW      MW      -1.040000         0.000           0
+       329 MOL1     83       TIP      OW      OW       0.000000        15.999           0
+       330 MOL1     83       TIP      HW      HW       0.520000         1.008           0
+       331 MOL1     83       TIP      HW      HW       0.520000         1.008           0
+       332 MOL1     83       TIP      MW      MW      -1.040000         0.000           0
+       333 MOL1     84       TIP      OW      OW       0.000000        15.999           0
+       334 MOL1     84       TIP      HW      HW       0.520000         1.008           0
+       335 MOL1     84       TIP      HW      HW       0.520000         1.008           0
+       336 MOL1     84       TIP      MW      MW      -1.040000         0.000           0
+       337 MOL1     85       TIP      OW      OW       0.000000        15.999           0
+       338 MOL1     85       TIP      HW      HW       0.520000         1.008           0
+       339 MOL1     85       TIP      HW      HW       0.520000         1.008           0
+       340 MOL1     85       TIP      MW      MW      -1.040000         0.000           0
+       341 MOL1     86       TIP      OW      OW       0.000000        15.999           0
+       342 MOL1     86       TIP      HW      HW       0.520000         1.008           0
+       343 MOL1     86       TIP      HW      HW       0.520000         1.008           0
+       344 MOL1     86       TIP      MW      MW      -1.040000         0.000           0
+       345 MOL1     87       TIP      OW      OW       0.000000        15.999           0
+       346 MOL1     87       TIP      HW      HW       0.520000         1.008           0
+       347 MOL1     87       TIP      HW      HW       0.520000         1.008           0
+       348 MOL1     87       TIP      MW      MW      -1.040000         0.000           0
+       349 MOL1     88       TIP      OW      OW       0.000000        15.999           0
+       350 MOL1     88       TIP      HW      HW       0.520000         1.008           0
+       351 MOL1     88       TIP      HW      HW       0.520000         1.008           0
+       352 MOL1     88       TIP      MW      MW      -1.040000         0.000           0
+       353 MOL1     89       TIP      OW      OW       0.000000        15.999           0
+       354 MOL1     89       TIP      HW      HW       0.520000         1.008           0
+       355 MOL1     89       TIP      HW      HW       0.520000         1.008           0
+       356 MOL1     89       TIP      MW      MW      -1.040000         0.000           0
+       357 MOL1     90       TIP      OW      OW       0.000000        15.999           0
+       358 MOL1     90       TIP      HW      HW       0.520000         1.008           0
+       359 MOL1     90       TIP      HW      HW       0.520000         1.008           0
+       360 MOL1     90       TIP      MW      MW      -1.040000         0.000           0
+       361 MOL1     91       TIP      OW      OW       0.000000        15.999           0
+       362 MOL1     91       TIP      HW      HW       0.520000         1.008           0
+       363 MOL1     91       TIP      HW      HW       0.520000         1.008           0
+       364 MOL1     91       TIP      MW      MW      -1.040000         0.000           0
+       365 MOL1     92       TIP      OW      OW       0.000000        15.999           0
+       366 MOL1     92       TIP      HW      HW       0.520000         1.008           0
+       367 MOL1     92       TIP      HW      HW       0.520000         1.008           0
+       368 MOL1     92       TIP      MW      MW      -1.040000         0.000           0
+       369 MOL1     93       TIP      OW      OW       0.000000        15.999           0
+       370 MOL1     93       TIP      HW      HW       0.520000         1.008           0
+       371 MOL1     93       TIP      HW      HW       0.520000         1.008           0
+       372 MOL1     93       TIP      MW      MW      -1.040000         0.000           0
+       373 MOL1     94       TIP      OW      OW       0.000000        15.999           0
+       374 MOL1     94       TIP      HW      HW       0.520000         1.008           0
+       375 MOL1     94       TIP      HW      HW       0.520000         1.008           0
+       376 MOL1     94       TIP      MW      MW      -1.040000         0.000           0
+       377 MOL1     95       TIP      OW      OW       0.000000        15.999           0
+       378 MOL1     95       TIP      HW      HW       0.520000         1.008           0
+       379 MOL1     95       TIP      HW      HW       0.520000         1.008           0
+       380 MOL1     95       TIP      MW      MW      -1.040000         0.000           0
+       381 MOL1     96       TIP      OW      OW       0.000000        15.999           0
+       382 MOL1     96       TIP      HW      HW       0.520000         1.008           0
+       383 MOL1     96       TIP      HW      HW       0.520000         1.008           0
+       384 MOL1     96       TIP      MW      MW      -1.040000         0.000           0
+       385 MOL1     97       TIP      OW      OW       0.000000        15.999           0
+       386 MOL1     97       TIP      HW      HW       0.520000         1.008           0
+       387 MOL1     97       TIP      HW      HW       0.520000         1.008           0
+       388 MOL1     97       TIP      MW      MW      -1.040000         0.000           0
+       389 MOL1     98       TIP      OW      OW       0.000000        15.999           0
+       390 MOL1     98       TIP      HW      HW       0.520000         1.008           0
+       391 MOL1     98       TIP      HW      HW       0.520000         1.008           0
+       392 MOL1     98       TIP      MW      MW      -1.040000         0.000           0
+       393 MOL1     99       TIP      OW      OW       0.000000        15.999           0
+       394 MOL1     99       TIP      HW      HW       0.520000         1.008           0
+       395 MOL1     99       TIP      HW      HW       0.520000         1.008           0
+       396 MOL1     99       TIP      MW      MW      -1.040000         0.000           0
+       397 MOL1     100      TIP      OW      OW       0.000000        15.999           0
+       398 MOL1     100      TIP      HW      HW       0.520000         1.008           0
+       399 MOL1     100      TIP      HW      HW       0.520000         1.008           0
+       400 MOL1     100      TIP      MW      MW      -1.040000         0.000           0
+       401 MOL1     101      TIP      OW      OW       0.000000        15.999           0
+       402 MOL1     101      TIP      HW      HW       0.520000         1.008           0
+       403 MOL1     101      TIP      HW      HW       0.520000         1.008           0
+       404 MOL1     101      TIP      MW      MW      -1.040000         0.000           0
+       405 MOL1     102      TIP      OW      OW       0.000000        15.999           0
+       406 MOL1     102      TIP      HW      HW       0.520000         1.008           0
+       407 MOL1     102      TIP      HW      HW       0.520000         1.008           0
+       408 MOL1     102      TIP      MW      MW      -1.040000         0.000           0
+       409 MOL1     103      TIP      OW      OW       0.000000        15.999           0
+       410 MOL1     103      TIP      HW      HW       0.520000         1.008           0
+       411 MOL1     103      TIP      HW      HW       0.520000         1.008           0
+       412 MOL1     103      TIP      MW      MW      -1.040000         0.000           0
+       413 MOL1     104      TIP      OW      OW       0.000000        15.999           0
+       414 MOL1     104      TIP      HW      HW       0.520000         1.008           0
+       415 MOL1     104      TIP      HW      HW       0.520000         1.008           0
+       416 MOL1     104      TIP      MW      MW      -1.040000         0.000           0
+       417 MOL1     105      TIP      OW      OW       0.000000        15.999           0
+       418 MOL1     105      TIP      HW      HW       0.520000         1.008           0
+       419 MOL1     105      TIP      HW      HW       0.520000         1.008           0
+       420 MOL1     105      TIP      MW      MW      -1.040000         0.000           0
+       421 MOL1     106      TIP      OW      OW       0.000000        15.999           0
+       422 MOL1     106      TIP      HW      HW       0.520000         1.008           0
+       423 MOL1     106      TIP      HW      HW       0.520000         1.008           0
+       424 MOL1     106      TIP      MW      MW      -1.040000         0.000           0
+       425 MOL1     107      TIP      OW      OW       0.000000        15.999           0
+       426 MOL1     107      TIP      HW      HW       0.520000         1.008           0
+       427 MOL1     107      TIP      HW      HW       0.520000         1.008           0
+       428 MOL1     107      TIP      MW      MW      -1.040000         0.000           0
+       429 MOL1     108      TIP      OW      OW       0.000000        15.999           0
+       430 MOL1     108      TIP      HW      HW       0.520000         1.008           0
+       431 MOL1     108      TIP      HW      HW       0.520000         1.008           0
+       432 MOL1     108      TIP      MW      MW      -1.040000         0.000           0
+       433 MOL1     109      TIP      OW      OW       0.000000        15.999           0
+       434 MOL1     109      TIP      HW      HW       0.520000         1.008           0
+       435 MOL1     109      TIP      HW      HW       0.520000         1.008           0
+       436 MOL1     109      TIP      MW      MW      -1.040000         0.000           0
+       437 MOL1     110      TIP      OW      OW       0.000000        15.999           0
+       438 MOL1     110      TIP      HW      HW       0.520000         1.008           0
+       439 MOL1     110      TIP      HW      HW       0.520000         1.008           0
+       440 MOL1     110      TIP      MW      MW      -1.040000         0.000           0
+       441 MOL1     111      TIP      OW      OW       0.000000        15.999           0
+       442 MOL1     111      TIP      HW      HW       0.520000         1.008           0
+       443 MOL1     111      TIP      HW      HW       0.520000         1.008           0
+       444 MOL1     111      TIP      MW      MW      -1.040000         0.000           0
+       445 MOL1     112      TIP      OW      OW       0.000000        15.999           0
+       446 MOL1     112      TIP      HW      HW       0.520000         1.008           0
+       447 MOL1     112      TIP      HW      HW       0.520000         1.008           0
+       448 MOL1     112      TIP      MW      MW      -1.040000         0.000           0
+       449 MOL1     113      TIP      OW      OW       0.000000        15.999           0
+       450 MOL1     113      TIP      HW      HW       0.520000         1.008           0
+       451 MOL1     113      TIP      HW      HW       0.520000         1.008           0
+       452 MOL1     113      TIP      MW      MW      -1.040000         0.000           0
+       453 MOL1     114      TIP      OW      OW       0.000000        15.999           0
+       454 MOL1     114      TIP      HW      HW       0.520000         1.008           0
+       455 MOL1     114      TIP      HW      HW       0.520000         1.008           0
+       456 MOL1     114      TIP      MW      MW      -1.040000         0.000           0
+       457 MOL1     115      TIP      OW      OW       0.000000        15.999           0
+       458 MOL1     115      TIP      HW      HW       0.520000         1.008           0
+       459 MOL1     115      TIP      HW      HW       0.520000         1.008           0
+       460 MOL1     115      TIP      MW      MW      -1.040000         0.000           0
+       461 MOL1     116      TIP      OW      OW       0.000000        15.999           0
+       462 MOL1     116      TIP      HW      HW       0.520000         1.008           0
+       463 MOL1     116      TIP      HW      HW       0.520000         1.008           0
+       464 MOL1     116      TIP      MW      MW      -1.040000         0.000           0
+       465 MOL1     117      TIP      OW      OW       0.000000        15.999           0
+       466 MOL1     117      TIP      HW      HW       0.520000         1.008           0
+       467 MOL1     117      TIP      HW      HW       0.520000         1.008           0
+       468 MOL1     117      TIP      MW      MW      -1.040000         0.000           0
+       469 MOL1     118      TIP      OW      OW       0.000000        15.999           0
+       470 MOL1     118      TIP      HW      HW       0.520000         1.008           0
+       471 MOL1     118      TIP      HW      HW       0.520000         1.008           0
+       472 MOL1     118      TIP      MW      MW      -1.040000         0.000           0
+       473 MOL1     119      TIP      OW      OW       0.000000        15.999           0
+       474 MOL1     119      TIP      HW      HW       0.520000         1.008           0
+       475 MOL1     119      TIP      HW      HW       0.520000         1.008           0
+       476 MOL1     119      TIP      MW      MW      -1.040000         0.000           0
+       477 MOL1     120      TIP      OW      OW       0.000000        15.999           0
+       478 MOL1     120      TIP      HW      HW       0.520000         1.008           0
+       479 MOL1     120      TIP      HW      HW       0.520000         1.008           0
+       480 MOL1     120      TIP      MW      MW      -1.040000         0.000           0
+       481 MOL1     121      TIP      OW      OW       0.000000        15.999           0
+       482 MOL1     121      TIP      HW      HW       0.520000         1.008           0
+       483 MOL1     121      TIP      HW      HW       0.520000         1.008           0
+       484 MOL1     121      TIP      MW      MW      -1.040000         0.000           0
+       485 MOL1     122      TIP      OW      OW       0.000000        15.999           0
+       486 MOL1     122      TIP      HW      HW       0.520000         1.008           0
+       487 MOL1     122      TIP      HW      HW       0.520000         1.008           0
+       488 MOL1     122      TIP      MW      MW      -1.040000         0.000           0
+       489 MOL1     123      TIP      OW      OW       0.000000        15.999           0
+       490 MOL1     123      TIP      HW      HW       0.520000         1.008           0
+       491 MOL1     123      TIP      HW      HW       0.520000         1.008           0
+       492 MOL1     123      TIP      MW      MW      -1.040000         0.000           0
+       493 MOL1     124      TIP      OW      OW       0.000000        15.999           0
+       494 MOL1     124      TIP      HW      HW       0.520000         1.008           0
+       495 MOL1     124      TIP      HW      HW       0.520000         1.008           0
+       496 MOL1     124      TIP      MW      MW      -1.040000         0.000           0
+       497 MOL1     125      TIP      OW      OW       0.000000        15.999           0
+       498 MOL1     125      TIP      HW      HW       0.520000         1.008           0
+       499 MOL1     125      TIP      HW      HW       0.520000         1.008           0
+       500 MOL1     125      TIP      MW      MW      -1.040000         0.000           0
+       501 MOL1     126      TIP      OW      OW       0.000000        15.999           0
+       502 MOL1     126      TIP      HW      HW       0.520000         1.008           0
+       503 MOL1     126      TIP      HW      HW       0.520000         1.008           0
+       504 MOL1     126      TIP      MW      MW      -1.040000         0.000           0
+       505 MOL1     127      TIP      OW      OW       0.000000        15.999           0
+       506 MOL1     127      TIP      HW      HW       0.520000         1.008           0
+       507 MOL1     127      TIP      HW      HW       0.520000         1.008           0
+       508 MOL1     127      TIP      MW      MW      -1.040000         0.000           0
+       509 MOL1     128      TIP      OW      OW       0.000000        15.999           0
+       510 MOL1     128      TIP      HW      HW       0.520000         1.008           0
+       511 MOL1     128      TIP      HW      HW       0.520000         1.008           0
+       512 MOL1     128      TIP      MW      MW      -1.040000         0.000           0
+       513 MOL1     129      TIP      OW      OW       0.000000        15.999           0
+       514 MOL1     129      TIP      HW      HW       0.520000         1.008           0
+       515 MOL1     129      TIP      HW      HW       0.520000         1.008           0
+       516 MOL1     129      TIP      MW      MW      -1.040000         0.000           0
+       517 MOL1     130      TIP      OW      OW       0.000000        15.999           0
+       518 MOL1     130      TIP      HW      HW       0.520000         1.008           0
+       519 MOL1     130      TIP      HW      HW       0.520000         1.008           0
+       520 MOL1     130      TIP      MW      MW      -1.040000         0.000           0
+       521 MOL1     131      TIP      OW      OW       0.000000        15.999           0
+       522 MOL1     131      TIP      HW      HW       0.520000         1.008           0
+       523 MOL1     131      TIP      HW      HW       0.520000         1.008           0
+       524 MOL1     131      TIP      MW      MW      -1.040000         0.000           0
+       525 MOL1     132      TIP      OW      OW       0.000000        15.999           0
+       526 MOL1     132      TIP      HW      HW       0.520000         1.008           0
+       527 MOL1     132      TIP      HW      HW       0.520000         1.008           0
+       528 MOL1     132      TIP      MW      MW      -1.040000         0.000           0
+       529 MOL1     133      TIP      OW      OW       0.000000        15.999           0
+       530 MOL1     133      TIP      HW      HW       0.520000         1.008           0
+       531 MOL1     133      TIP      HW      HW       0.520000         1.008           0
+       532 MOL1     133      TIP      MW      MW      -1.040000         0.000           0
+       533 MOL1     134      TIP      OW      OW       0.000000        15.999           0
+       534 MOL1     134      TIP      HW      HW       0.520000         1.008           0
+       535 MOL1     134      TIP      HW      HW       0.520000         1.008           0
+       536 MOL1     134      TIP      MW      MW      -1.040000         0.000           0
+       537 MOL1     135      TIP      OW      OW       0.000000        15.999           0
+       538 MOL1     135      TIP      HW      HW       0.520000         1.008           0
+       539 MOL1     135      TIP      HW      HW       0.520000         1.008           0
+       540 MOL1     135      TIP      MW      MW      -1.040000         0.000           0
+       541 MOL1     136      TIP      OW      OW       0.000000        15.999           0
+       542 MOL1     136      TIP      HW      HW       0.520000         1.008           0
+       543 MOL1     136      TIP      HW      HW       0.520000         1.008           0
+       544 MOL1     136      TIP      MW      MW      -1.040000         0.000           0
+       545 MOL1     137      TIP      OW      OW       0.000000        15.999           0
+       546 MOL1     137      TIP      HW      HW       0.520000         1.008           0
+       547 MOL1     137      TIP      HW      HW       0.520000         1.008           0
+       548 MOL1     137      TIP      MW      MW      -1.040000         0.000           0
+       549 MOL1     138      TIP      OW      OW       0.000000        15.999           0
+       550 MOL1     138      TIP      HW      HW       0.520000         1.008           0
+       551 MOL1     138      TIP      HW      HW       0.520000         1.008           0
+       552 MOL1     138      TIP      MW      MW      -1.040000         0.000           0
+       553 MOL1     139      TIP      OW      OW       0.000000        15.999           0
+       554 MOL1     139      TIP      HW      HW       0.520000         1.008           0
+       555 MOL1     139      TIP      HW      HW       0.520000         1.008           0
+       556 MOL1     139      TIP      MW      MW      -1.040000         0.000           0
+       557 MOL1     140      TIP      OW      OW       0.000000        15.999           0
+       558 MOL1     140      TIP      HW      HW       0.520000         1.008           0
+       559 MOL1     140      TIP      HW      HW       0.520000         1.008           0
+       560 MOL1     140      TIP      MW      MW      -1.040000         0.000           0
+       561 MOL1     141      TIP      OW      OW       0.000000        15.999           0
+       562 MOL1     141      TIP      HW      HW       0.520000         1.008           0
+       563 MOL1     141      TIP      HW      HW       0.520000         1.008           0
+       564 MOL1     141      TIP      MW      MW      -1.040000         0.000           0
+       565 MOL1     142      TIP      OW      OW       0.000000        15.999           0
+       566 MOL1     142      TIP      HW      HW       0.520000         1.008           0
+       567 MOL1     142      TIP      HW      HW       0.520000         1.008           0
+       568 MOL1     142      TIP      MW      MW      -1.040000         0.000           0
+       569 MOL1     143      TIP      OW      OW       0.000000        15.999           0
+       570 MOL1     143      TIP      HW      HW       0.520000         1.008           0
+       571 MOL1     143      TIP      HW      HW       0.520000         1.008           0
+       572 MOL1     143      TIP      MW      MW      -1.040000         0.000           0
+       573 MOL1     144      TIP      OW      OW       0.000000        15.999           0
+       574 MOL1     144      TIP      HW      HW       0.520000         1.008           0
+       575 MOL1     144      TIP      HW      HW       0.520000         1.008           0
+       576 MOL1     144      TIP      MW      MW      -1.040000         0.000           0
+       577 MOL1     145      TIP      OW      OW       0.000000        15.999           0
+       578 MOL1     145      TIP      HW      HW       0.520000         1.008           0
+       579 MOL1     145      TIP      HW      HW       0.520000         1.008           0
+       580 MOL1     145      TIP      MW      MW      -1.040000         0.000           0
+       581 MOL1     146      TIP      OW      OW       0.000000        15.999           0
+       582 MOL1     146      TIP      HW      HW       0.520000         1.008           0
+       583 MOL1     146      TIP      HW      HW       0.520000         1.008           0
+       584 MOL1     146      TIP      MW      MW      -1.040000         0.000           0
+       585 MOL1     147      TIP      OW      OW       0.000000        15.999           0
+       586 MOL1     147      TIP      HW      HW       0.520000         1.008           0
+       587 MOL1     147      TIP      HW      HW       0.520000         1.008           0
+       588 MOL1     147      TIP      MW      MW      -1.040000         0.000           0
+       589 MOL1     148      TIP      OW      OW       0.000000        15.999           0
+       590 MOL1     148      TIP      HW      HW       0.520000         1.008           0
+       591 MOL1     148      TIP      HW      HW       0.520000         1.008           0
+       592 MOL1     148      TIP      MW      MW      -1.040000         0.000           0
+       593 MOL1     149      TIP      OW      OW       0.000000        15.999           0
+       594 MOL1     149      TIP      HW      HW       0.520000         1.008           0
+       595 MOL1     149      TIP      HW      HW       0.520000         1.008           0
+       596 MOL1     149      TIP      MW      MW      -1.040000         0.000           0
+       597 MOL1     150      TIP      OW      OW       0.000000        15.999           0
+       598 MOL1     150      TIP      HW      HW       0.520000         1.008           0
+       599 MOL1     150      TIP      HW      HW       0.520000         1.008           0
+       600 MOL1     150      TIP      MW      MW      -1.040000         0.000           0
+       601 MOL1     151      TIP      OW      OW       0.000000        15.999           0
+       602 MOL1     151      TIP      HW      HW       0.520000         1.008           0
+       603 MOL1     151      TIP      HW      HW       0.520000         1.008           0
+       604 MOL1     151      TIP      MW      MW      -1.040000         0.000           0
+       605 MOL1     152      TIP      OW      OW       0.000000        15.999           0
+       606 MOL1     152      TIP      HW      HW       0.520000         1.008           0
+       607 MOL1     152      TIP      HW      HW       0.520000         1.008           0
+       608 MOL1     152      TIP      MW      MW      -1.040000         0.000           0
+       609 MOL1     153      TIP      OW      OW       0.000000        15.999           0
+       610 MOL1     153      TIP      HW      HW       0.520000         1.008           0
+       611 MOL1     153      TIP      HW      HW       0.520000         1.008           0
+       612 MOL1     153      TIP      MW      MW      -1.040000         0.000           0
+       613 MOL1     154      TIP      OW      OW       0.000000        15.999           0
+       614 MOL1     154      TIP      HW      HW       0.520000         1.008           0
+       615 MOL1     154      TIP      HW      HW       0.520000         1.008           0
+       616 MOL1     154      TIP      MW      MW      -1.040000         0.000           0
+       617 MOL1     155      TIP      OW      OW       0.000000        15.999           0
+       618 MOL1     155      TIP      HW      HW       0.520000         1.008           0
+       619 MOL1     155      TIP      HW      HW       0.520000         1.008           0
+       620 MOL1     155      TIP      MW      MW      -1.040000         0.000           0
+       621 MOL1     156      TIP      OW      OW       0.000000        15.999           0
+       622 MOL1     156      TIP      HW      HW       0.520000         1.008           0
+       623 MOL1     156      TIP      HW      HW       0.520000         1.008           0
+       624 MOL1     156      TIP      MW      MW      -1.040000         0.000           0
+       625 MOL1     157      TIP      OW      OW       0.000000        15.999           0
+       626 MOL1     157      TIP      HW      HW       0.520000         1.008           0
+       627 MOL1     157      TIP      HW      HW       0.520000         1.008           0
+       628 MOL1     157      TIP      MW      MW      -1.040000         0.000           0
+       629 MOL1     158      TIP      OW      OW       0.000000        15.999           0
+       630 MOL1     158      TIP      HW      HW       0.520000         1.008           0
+       631 MOL1     158      TIP      HW      HW       0.520000         1.008           0
+       632 MOL1     158      TIP      MW      MW      -1.040000         0.000           0
+       633 MOL1     159      TIP      OW      OW       0.000000        15.999           0
+       634 MOL1     159      TIP      HW      HW       0.520000         1.008           0
+       635 MOL1     159      TIP      HW      HW       0.520000         1.008           0
+       636 MOL1     159      TIP      MW      MW      -1.040000         0.000           0
+       637 MOL1     160      TIP      OW      OW       0.000000        15.999           0
+       638 MOL1     160      TIP      HW      HW       0.520000         1.008           0
+       639 MOL1     160      TIP      HW      HW       0.520000         1.008           0
+       640 MOL1     160      TIP      MW      MW      -1.040000         0.000           0
+       641 MOL1     161      TIP      OW      OW       0.000000        15.999           0
+       642 MOL1     161      TIP      HW      HW       0.520000         1.008           0
+       643 MOL1     161      TIP      HW      HW       0.520000         1.008           0
+       644 MOL1     161      TIP      MW      MW      -1.040000         0.000           0
+       645 MOL1     162      TIP      OW      OW       0.000000        15.999           0
+       646 MOL1     162      TIP      HW      HW       0.520000         1.008           0
+       647 MOL1     162      TIP      HW      HW       0.520000         1.008           0
+       648 MOL1     162      TIP      MW      MW      -1.040000         0.000           0
+       649 MOL1     163      TIP      OW      OW       0.000000        15.999           0
+       650 MOL1     163      TIP      HW      HW       0.520000         1.008           0
+       651 MOL1     163      TIP      HW      HW       0.520000         1.008           0
+       652 MOL1     163      TIP      MW      MW      -1.040000         0.000           0
+       653 MOL1     164      TIP      OW      OW       0.000000        15.999           0
+       654 MOL1     164      TIP      HW      HW       0.520000         1.008           0
+       655 MOL1     164      TIP      HW      HW       0.520000         1.008           0
+       656 MOL1     164      TIP      MW      MW      -1.040000         0.000           0
+       657 MOL1     165      TIP      OW      OW       0.000000        15.999           0
+       658 MOL1     165      TIP      HW      HW       0.520000         1.008           0
+       659 MOL1     165      TIP      HW      HW       0.520000         1.008           0
+       660 MOL1     165      TIP      MW      MW      -1.040000         0.000           0
+       661 MOL1     166      TIP      OW      OW       0.000000        15.999           0
+       662 MOL1     166      TIP      HW      HW       0.520000         1.008           0
+       663 MOL1     166      TIP      HW      HW       0.520000         1.008           0
+       664 MOL1     166      TIP      MW      MW      -1.040000         0.000           0
+       665 MOL1     167      TIP      OW      OW       0.000000        15.999           0
+       666 MOL1     167      TIP      HW      HW       0.520000         1.008           0
+       667 MOL1     167      TIP      HW      HW       0.520000         1.008           0
+       668 MOL1     167      TIP      MW      MW      -1.040000         0.000           0
+       669 MOL1     168      TIP      OW      OW       0.000000        15.999           0
+       670 MOL1     168      TIP      HW      HW       0.520000         1.008           0
+       671 MOL1     168      TIP      HW      HW       0.520000         1.008           0
+       672 MOL1     168      TIP      MW      MW      -1.040000         0.000           0
+       673 MOL1     169      TIP      OW      OW       0.000000        15.999           0
+       674 MOL1     169      TIP      HW      HW       0.520000         1.008           0
+       675 MOL1     169      TIP      HW      HW       0.520000         1.008           0
+       676 MOL1     169      TIP      MW      MW      -1.040000         0.000           0
+       677 MOL1     170      TIP      OW      OW       0.000000        15.999           0
+       678 MOL1     170      TIP      HW      HW       0.520000         1.008           0
+       679 MOL1     170      TIP      HW      HW       0.520000         1.008           0
+       680 MOL1     170      TIP      MW      MW      -1.040000         0.000           0
+       681 MOL1     171      TIP      OW      OW       0.000000        15.999           0
+       682 MOL1     171      TIP      HW      HW       0.520000         1.008           0
+       683 MOL1     171      TIP      HW      HW       0.520000         1.008           0
+       684 MOL1     171      TIP      MW      MW      -1.040000         0.000           0
+       685 MOL1     172      TIP      OW      OW       0.000000        15.999           0
+       686 MOL1     172      TIP      HW      HW       0.520000         1.008           0
+       687 MOL1     172      TIP      HW      HW       0.520000         1.008           0
+       688 MOL1     172      TIP      MW      MW      -1.040000         0.000           0
+       689 MOL1     173      TIP      OW      OW       0.000000        15.999           0
+       690 MOL1     173      TIP      HW      HW       0.520000         1.008           0
+       691 MOL1     173      TIP      HW      HW       0.520000         1.008           0
+       692 MOL1     173      TIP      MW      MW      -1.040000         0.000           0
+       693 MOL1     174      TIP      OW      OW       0.000000        15.999           0
+       694 MOL1     174      TIP      HW      HW       0.520000         1.008           0
+       695 MOL1     174      TIP      HW      HW       0.520000         1.008           0
+       696 MOL1     174      TIP      MW      MW      -1.040000         0.000           0
+       697 MOL1     175      TIP      OW      OW       0.000000        15.999           0
+       698 MOL1     175      TIP      HW      HW       0.520000         1.008           0
+       699 MOL1     175      TIP      HW      HW       0.520000         1.008           0
+       700 MOL1     175      TIP      MW      MW      -1.040000         0.000           0
+       701 MOL1     176      TIP      OW      OW       0.000000        15.999           0
+       702 MOL1     176      TIP      HW      HW       0.520000         1.008           0
+       703 MOL1     176      TIP      HW      HW       0.520000         1.008           0
+       704 MOL1     176      TIP      MW      MW      -1.040000         0.000           0
+       705 MOL1     177      TIP      OW      OW       0.000000        15.999           0
+       706 MOL1     177      TIP      HW      HW       0.520000         1.008           0
+       707 MOL1     177      TIP      HW      HW       0.520000         1.008           0
+       708 MOL1     177      TIP      MW      MW      -1.040000         0.000           0
+       709 MOL1     178      TIP      OW      OW       0.000000        15.999           0
+       710 MOL1     178      TIP      HW      HW       0.520000         1.008           0
+       711 MOL1     178      TIP      HW      HW       0.520000         1.008           0
+       712 MOL1     178      TIP      MW      MW      -1.040000         0.000           0
+       713 MOL1     179      TIP      OW      OW       0.000000        15.999           0
+       714 MOL1     179      TIP      HW      HW       0.520000         1.008           0
+       715 MOL1     179      TIP      HW      HW       0.520000         1.008           0
+       716 MOL1     179      TIP      MW      MW      -1.040000         0.000           0
+       717 MOL1     180      TIP      OW      OW       0.000000        15.999           0
+       718 MOL1     180      TIP      HW      HW       0.520000         1.008           0
+       719 MOL1     180      TIP      HW      HW       0.520000         1.008           0
+       720 MOL1     180      TIP      MW      MW      -1.040000         0.000           0
+       721 MOL1     181      TIP      OW      OW       0.000000        15.999           0
+       722 MOL1     181      TIP      HW      HW       0.520000         1.008           0
+       723 MOL1     181      TIP      HW      HW       0.520000         1.008           0
+       724 MOL1     181      TIP      MW      MW      -1.040000         0.000           0
+       725 MOL1     182      TIP      OW      OW       0.000000        15.999           0
+       726 MOL1     182      TIP      HW      HW       0.520000         1.008           0
+       727 MOL1     182      TIP      HW      HW       0.520000         1.008           0
+       728 MOL1     182      TIP      MW      MW      -1.040000         0.000           0
+       729 MOL1     183      TIP      OW      OW       0.000000        15.999           0
+       730 MOL1     183      TIP      HW      HW       0.520000         1.008           0
+       731 MOL1     183      TIP      HW      HW       0.520000         1.008           0
+       732 MOL1     183      TIP      MW      MW      -1.040000         0.000           0
+       733 MOL1     184      TIP      OW      OW       0.000000        15.999           0
+       734 MOL1     184      TIP      HW      HW       0.520000         1.008           0
+       735 MOL1     184      TIP      HW      HW       0.520000         1.008           0
+       736 MOL1     184      TIP      MW      MW      -1.040000         0.000           0
+       737 MOL1     185      TIP      OW      OW       0.000000        15.999           0
+       738 MOL1     185      TIP      HW      HW       0.520000         1.008           0
+       739 MOL1     185      TIP      HW      HW       0.520000         1.008           0
+       740 MOL1     185      TIP      MW      MW      -1.040000         0.000           0
+       741 MOL1     186      TIP      OW      OW       0.000000        15.999           0
+       742 MOL1     186      TIP      HW      HW       0.520000         1.008           0
+       743 MOL1     186      TIP      HW      HW       0.520000         1.008           0
+       744 MOL1     186      TIP      MW      MW      -1.040000         0.000           0
+       745 MOL1     187      TIP      OW      OW       0.000000        15.999           0
+       746 MOL1     187      TIP      HW      HW       0.520000         1.008           0
+       747 MOL1     187      TIP      HW      HW       0.520000         1.008           0
+       748 MOL1     187      TIP      MW      MW      -1.040000         0.000           0
+       749 MOL1     188      TIP      OW      OW       0.000000        15.999           0
+       750 MOL1     188      TIP      HW      HW       0.520000         1.008           0
+       751 MOL1     188      TIP      HW      HW       0.520000         1.008           0
+       752 MOL1     188      TIP      MW      MW      -1.040000         0.000           0
+       753 MOL1     189      TIP      OW      OW       0.000000        15.999           0
+       754 MOL1     189      TIP      HW      HW       0.520000         1.008           0
+       755 MOL1     189      TIP      HW      HW       0.520000         1.008           0
+       756 MOL1     189      TIP      MW      MW      -1.040000         0.000           0
+       757 MOL1     190      TIP      OW      OW       0.000000        15.999           0
+       758 MOL1     190      TIP      HW      HW       0.520000         1.008           0
+       759 MOL1     190      TIP      HW      HW       0.520000         1.008           0
+       760 MOL1     190      TIP      MW      MW      -1.040000         0.000           0
+       761 MOL1     191      TIP      OW      OW       0.000000        15.999           0
+       762 MOL1     191      TIP      HW      HW       0.520000         1.008           0
+       763 MOL1     191      TIP      HW      HW       0.520000         1.008           0
+       764 MOL1     191      TIP      MW      MW      -1.040000         0.000           0
+       765 MOL1     192      TIP      OW      OW       0.000000        15.999           0
+       766 MOL1     192      TIP      HW      HW       0.520000         1.008           0
+       767 MOL1     192      TIP      HW      HW       0.520000         1.008           0
+       768 MOL1     192      TIP      MW      MW      -1.040000         0.000           0
+       769 MOL1     193      TIP      OW      OW       0.000000        15.999           0
+       770 MOL1     193      TIP      HW      HW       0.520000         1.008           0
+       771 MOL1     193      TIP      HW      HW       0.520000         1.008           0
+       772 MOL1     193      TIP      MW      MW      -1.040000         0.000           0
+       773 MOL1     194      TIP      OW      OW       0.000000        15.999           0
+       774 MOL1     194      TIP      HW      HW       0.520000         1.008           0
+       775 MOL1     194      TIP      HW      HW       0.520000         1.008           0
+       776 MOL1     194      TIP      MW      MW      -1.040000         0.000           0
+       777 MOL1     195      TIP      OW      OW       0.000000        15.999           0
+       778 MOL1     195      TIP      HW      HW       0.520000         1.008           0
+       779 MOL1     195      TIP      HW      HW       0.520000         1.008           0
+       780 MOL1     195      TIP      MW      MW      -1.040000         0.000           0
+       781 MOL1     196      TIP      OW      OW       0.000000        15.999           0
+       782 MOL1     196      TIP      HW      HW       0.520000         1.008           0
+       783 MOL1     196      TIP      HW      HW       0.520000         1.008           0
+       784 MOL1     196      TIP      MW      MW      -1.040000         0.000           0
+       785 MOL1     197      TIP      OW      OW       0.000000        15.999           0
+       786 MOL1     197      TIP      HW      HW       0.520000         1.008           0
+       787 MOL1     197      TIP      HW      HW       0.520000         1.008           0
+       788 MOL1     197      TIP      MW      MW      -1.040000         0.000           0
+       789 MOL1     198      TIP      OW      OW       0.000000        15.999           0
+       790 MOL1     198      TIP      HW      HW       0.520000         1.008           0
+       791 MOL1     198      TIP      HW      HW       0.520000         1.008           0
+       792 MOL1     198      TIP      MW      MW      -1.040000         0.000           0
+       793 MOL1     199      TIP      OW      OW       0.000000        15.999           0
+       794 MOL1     199      TIP      HW      HW       0.520000         1.008           0
+       795 MOL1     199      TIP      HW      HW       0.520000         1.008           0
+       796 MOL1     199      TIP      MW      MW      -1.040000         0.000           0
+       797 MOL1     200      TIP      OW      OW       0.000000        15.999           0
+       798 MOL1     200      TIP      HW      HW       0.520000         1.008           0
+       799 MOL1     200      TIP      HW      HW       0.520000         1.008           0
+       800 MOL1     200      TIP      MW      MW      -1.040000         0.000           0
+       801 MOL1     201      TIP      OW      OW       0.000000        15.999           0
+       802 MOL1     201      TIP      HW      HW       0.520000         1.008           0
+       803 MOL1     201      TIP      HW      HW       0.520000         1.008           0
+       804 MOL1     201      TIP      MW      MW      -1.040000         0.000           0
+       805 MOL1     202      TIP      OW      OW       0.000000        15.999           0
+       806 MOL1     202      TIP      HW      HW       0.520000         1.008           0
+       807 MOL1     202      TIP      HW      HW       0.520000         1.008           0
+       808 MOL1     202      TIP      MW      MW      -1.040000         0.000           0
+       809 MOL1     203      TIP      OW      OW       0.000000        15.999           0
+       810 MOL1     203      TIP      HW      HW       0.520000         1.008           0
+       811 MOL1     203      TIP      HW      HW       0.520000         1.008           0
+       812 MOL1     203      TIP      MW      MW      -1.040000         0.000           0
+       813 MOL1     204      TIP      OW      OW       0.000000        15.999           0
+       814 MOL1     204      TIP      HW      HW       0.520000         1.008           0
+       815 MOL1     204      TIP      HW      HW       0.520000         1.008           0
+       816 MOL1     204      TIP      MW      MW      -1.040000         0.000           0
+       817 MOL1     205      TIP      OW      OW       0.000000        15.999           0
+       818 MOL1     205      TIP      HW      HW       0.520000         1.008           0
+       819 MOL1     205      TIP      HW      HW       0.520000         1.008           0
+       820 MOL1     205      TIP      MW      MW      -1.040000         0.000           0
+       821 MOL1     206      TIP      OW      OW       0.000000        15.999           0
+       822 MOL1     206      TIP      HW      HW       0.520000         1.008           0
+       823 MOL1     206      TIP      HW      HW       0.520000         1.008           0
+       824 MOL1     206      TIP      MW      MW      -1.040000         0.000           0
+       825 MOL1     207      TIP      OW      OW       0.000000        15.999           0
+       826 MOL1     207      TIP      HW      HW       0.520000         1.008           0
+       827 MOL1     207      TIP      HW      HW       0.520000         1.008           0
+       828 MOL1     207      TIP      MW      MW      -1.040000         0.000           0
+       829 MOL1     208      TIP      OW      OW       0.000000        15.999           0
+       830 MOL1     208      TIP      HW      HW       0.520000         1.008           0
+       831 MOL1     208      TIP      HW      HW       0.520000         1.008           0
+       832 MOL1     208      TIP      MW      MW      -1.040000         0.000           0
+       833 MOL1     209      TIP      OW      OW       0.000000        15.999           0
+       834 MOL1     209      TIP      HW      HW       0.520000         1.008           0
+       835 MOL1     209      TIP      HW      HW       0.520000         1.008           0
+       836 MOL1     209      TIP      MW      MW      -1.040000         0.000           0
+       837 MOL1     210      TIP      OW      OW       0.000000        15.999           0
+       838 MOL1     210      TIP      HW      HW       0.520000         1.008           0
+       839 MOL1     210      TIP      HW      HW       0.520000         1.008           0
+       840 MOL1     210      TIP      MW      MW      -1.040000         0.000           0
+       841 MOL1     211      TIP      OW      OW       0.000000        15.999           0
+       842 MOL1     211      TIP      HW      HW       0.520000         1.008           0
+       843 MOL1     211      TIP      HW      HW       0.520000         1.008           0
+       844 MOL1     211      TIP      MW      MW      -1.040000         0.000           0
+       845 MOL1     212      TIP      OW      OW       0.000000        15.999           0
+       846 MOL1     212      TIP      HW      HW       0.520000         1.008           0
+       847 MOL1     212      TIP      HW      HW       0.520000         1.008           0
+       848 MOL1     212      TIP      MW      MW      -1.040000         0.000           0
+       849 MOL1     213      TIP      OW      OW       0.000000        15.999           0
+       850 MOL1     213      TIP      HW      HW       0.520000         1.008           0
+       851 MOL1     213      TIP      HW      HW       0.520000         1.008           0
+       852 MOL1     213      TIP      MW      MW      -1.040000         0.000           0
+       853 MOL1     214      TIP      OW      OW       0.000000        15.999           0
+       854 MOL1     214      TIP      HW      HW       0.520000         1.008           0
+       855 MOL1     214      TIP      HW      HW       0.520000         1.008           0
+       856 MOL1     214      TIP      MW      MW      -1.040000         0.000           0
+       857 MOL1     215      TIP      OW      OW       0.000000        15.999           0
+       858 MOL1     215      TIP      HW      HW       0.520000         1.008           0
+       859 MOL1     215      TIP      HW      HW       0.520000         1.008           0
+       860 MOL1     215      TIP      MW      MW      -1.040000         0.000           0
+       861 MOL1     216      TIP      OW      OW       0.000000        15.999           0
+       862 MOL1     216      TIP      HW      HW       0.520000         1.008           0
+       863 MOL1     216      TIP      HW      HW       0.520000         1.008           0
+       864 MOL1     216      TIP      MW      MW      -1.040000         0.000           0
+
+      1080 !NBOND
+         1         2         1         3         4         2         4         3
+         4         1         5         6         5         7         8         6
+         8         7         8         5         9        10         9        11
+        12        10        12        11        12         9        13        14
+        13        15        16        14        16        15        16        13
+        17        18        17        19        20        18        20        19
+        20        17        21        22        21        23        24        22
+        24        23        24        21        25        26        25        27
+        28        26        28        27        28        25        29        30
+        29        31        32        30        32        31        32        29
+        33        34        33        35        36        34        36        35
+        36        33        37        38        37        39        40        38
+        40        39        40        37        41        42        41        43
+        44        42        44        43        44        41        45        46
+        45        47        48        46        48        47        48        45
+        49        50        49        51        52        50        52        51
+        52        49        53        54        53        55        56        54
+        56        55        56        53        57        58        57        59
+        60        58        60        59        60        57        61        62
+        61        63        64        62        64        63        64        61
+        65        66        65        67        68        66        68        67
+        68        65        69        70        69        71        72        70
+        72        71        72        69        73        74        73        75
+        76        74        76        75        76        73        77        78
+        77        79        80        78        80        79        80        77
+        81        82        81        83        84        82        84        83
+        84        81        85        86        85        87        88        86
+        88        87        88        85        89        90        89        91
+        92        90        92        91        92        89        93        94
+        93        95        96        94        96        95        96        93
+        97        98        97        99       100        98       100        99
+       100        97       101       102       101       103       104       102
+       104       103       104       101       105       106       105       107
+       108       106       108       107       108       105       109       110
+       109       111       112       110       112       111       112       109
+       113       114       113       115       116       114       116       115
+       116       113       117       118       117       119       120       118
+       120       119       120       117       121       122       121       123
+       124       122       124       123       124       121       125       126
+       125       127       128       126       128       127       128       125
+       129       130       129       131       132       130       132       131
+       132       129       133       134       133       135       136       134
+       136       135       136       133       137       138       137       139
+       140       138       140       139       140       137       141       142
+       141       143       144       142       144       143       144       141
+       145       146       145       147       148       146       148       147
+       148       145       149       150       149       151       152       150
+       152       151       152       149       153       154       153       155
+       156       154       156       155       156       153       157       158
+       157       159       160       158       160       159       160       157
+       161       162       161       163       164       162       164       163
+       164       161       165       166       165       167       168       166
+       168       167       168       165       169       170       169       171
+       172       170       172       171       172       169       173       174
+       173       175       176       174       176       175       176       173
+       177       178       177       179       180       178       180       179
+       180       177       181       182       181       183       184       182
+       184       183       184       181       185       186       185       187
+       188       186       188       187       188       185       189       190
+       189       191       192       190       192       191       192       189
+       193       194       193       195       196       194       196       195
+       196       193       197       198       197       199       200       198
+       200       199       200       197       201       202       201       203
+       204       202       204       203       204       201       205       206
+       205       207       208       206       208       207       208       205
+       209       210       209       211       212       210       212       211
+       212       209       213       214       213       215       216       214
+       216       215       216       213       217       218       217       219
+       220       218       220       219       220       217       221       222
+       221       223       224       222       224       223       224       221
+       225       226       225       227       228       226       228       227
+       228       225       229       230       229       231       232       230
+       232       231       232       229       233       234       233       235
+       236       234       236       235       236       233       237       238
+       237       239       240       238       240       239       240       237
+       241       242       241       243       244       242       244       243
+       244       241       245       246       245       247       248       246
+       248       247       248       245       249       250       249       251
+       252       250       252       251       252       249       253       254
+       253       255       256       254       256       255       256       253
+       257       258       257       259       260       258       260       259
+       260       257       261       262       261       263       264       262
+       264       263       264       261       265       266       265       267
+       268       266       268       267       268       265       269       270
+       269       271       272       270       272       271       272       269
+       273       274       273       275       276       274       276       275
+       276       273       277       278       277       279       280       278
+       280       279       280       277       281       282       281       283
+       284       282       284       283       284       281       285       286
+       285       287       288       286       288       287       288       285
+       289       290       289       291       292       290       292       291
+       292       289       293       294       293       295       296       294
+       296       295       296       293       297       298       297       299
+       300       298       300       299       300       297       301       302
+       301       303       304       302       304       303       304       301
+       305       306       305       307       308       306       308       307
+       308       305       309       310       309       311       312       310
+       312       311       312       309       313       314       313       315
+       316       314       316       315       316       313       317       318
+       317       319       320       318       320       319       320       317
+       321       322       321       323       324       322       324       323
+       324       321       325       326       325       327       328       326
+       328       327       328       325       329       330       329       331
+       332       330       332       331       332       329       333       334
+       333       335       336       334       336       335       336       333
+       337       338       337       339       340       338       340       339
+       340       337       341       342       341       343       344       342
+       344       343       344       341       345       346       345       347
+       348       346       348       347       348       345       349       350
+       349       351       352       350       352       351       352       349
+       353       354       353       355       356       354       356       355
+       356       353       357       358       357       359       360       358
+       360       359       360       357       361       362       361       363
+       364       362       364       363       364       361       365       366
+       365       367       368       366       368       367       368       365
+       369       370       369       371       372       370       372       371
+       372       369       373       374       373       375       376       374
+       376       375       376       373       377       378       377       379
+       380       378       380       379       380       377       381       382
+       381       383       384       382       384       383       384       381
+       385       386       385       387       388       386       388       387
+       388       385       389       390       389       391       392       390
+       392       391       392       389       393       394       393       395
+       396       394       396       395       396       393       397       398
+       397       399       400       398       400       399       400       397
+       401       402       401       403       404       402       404       403
+       404       401       405       406       405       407       408       406
+       408       407       408       405       409       410       409       411
+       412       410       412       411       412       409       413       414
+       413       415       416       414       416       415       416       413
+       417       418       417       419       420       418       420       419
+       420       417       421       422       421       423       424       422
+       424       423       424       421       425       426       425       427
+       428       426       428       427       428       425       429       430
+       429       431       432       430       432       431       432       429
+       433       434       433       435       436       434       436       435
+       436       433       437       438       437       439       440       438
+       440       439       440       437       441       442       441       443
+       444       442       444       443       444       441       445       446
+       445       447       448       446       448       447       448       445
+       449       450       449       451       452       450       452       451
+       452       449       453       454       453       455       456       454
+       456       455       456       453       457       458       457       459
+       460       458       460       459       460       457       461       462
+       461       463       464       462       464       463       464       461
+       465       466       465       467       468       466       468       467
+       468       465       469       470       469       471       472       470
+       472       471       472       469       473       474       473       475
+       476       474       476       475       476       473       477       478
+       477       479       480       478       480       479       480       477
+       481       482       481       483       484       482       484       483
+       484       481       485       486       485       487       488       486
+       488       487       488       485       489       490       489       491
+       492       490       492       491       492       489       493       494
+       493       495       496       494       496       495       496       493
+       497       498       497       499       500       498       500       499
+       500       497       501       502       501       503       504       502
+       504       503       504       501       505       506       505       507
+       508       506       508       507       508       505       509       510
+       509       511       512       510       512       511       512       509
+       513       514       513       515       516       514       516       515
+       516       513       517       518       517       519       520       518
+       520       519       520       517       521       522       521       523
+       524       522       524       523       524       521       525       526
+       525       527       528       526       528       527       528       525
+       529       530       529       531       532       530       532       531
+       532       529       533       534       533       535       536       534
+       536       535       536       533       537       538       537       539
+       540       538       540       539       540       537       541       542
+       541       543       544       542       544       543       544       541
+       545       546       545       547       548       546       548       547
+       548       545       549       550       549       551       552       550
+       552       551       552       549       553       554       553       555
+       556       554       556       555       556       553       557       558
+       557       559       560       558       560       559       560       557
+       561       562       561       563       564       562       564       563
+       564       561       565       566       565       567       568       566
+       568       567       568       565       569       570       569       571
+       572       570       572       571       572       569       573       574
+       573       575       576       574       576       575       576       573
+       577       578       577       579       580       578       580       579
+       580       577       581       582       581       583       584       582
+       584       583       584       581       585       586       585       587
+       588       586       588       587       588       585       589       590
+       589       591       592       590       592       591       592       589
+       593       594       593       595       596       594       596       595
+       596       593       597       598       597       599       600       598
+       600       599       600       597       601       602       601       603
+       604       602       604       603       604       601       605       606
+       605       607       608       606       608       607       608       605
+       609       610       609       611       612       610       612       611
+       612       609       613       614       613       615       616       614
+       616       615       616       613       617       618       617       619
+       620       618       620       619       620       617       621       622
+       621       623       624       622       624       623       624       621
+       625       626       625       627       628       626       628       627
+       628       625       629       630       629       631       632       630
+       632       631       632       629       633       634       633       635
+       636       634       636       635       636       633       637       638
+       637       639       640       638       640       639       640       637
+       641       642       641       643       644       642       644       643
+       644       641       645       646       645       647       648       646
+       648       647       648       645       649       650       649       651
+       652       650       652       651       652       649       653       654
+       653       655       656       654       656       655       656       653
+       657       658       657       659       660       658       660       659
+       660       657       661       662       661       663       664       662
+       664       663       664       661       665       666       665       667
+       668       666       668       667       668       665       669       670
+       669       671       672       670       672       671       672       669
+       673       674       673       675       676       674       676       675
+       676       673       677       678       677       679       680       678
+       680       679       680       677       681       682       681       683
+       684       682       684       683       684       681       685       686
+       685       687       688       686       688       687       688       685
+       689       690       689       691       692       690       692       691
+       692       689       693       694       693       695       696       694
+       696       695       696       693       697       698       697       699
+       700       698       700       699       700       697       701       702
+       701       703       704       702       704       703       704       701
+       705       706       705       707       708       706       708       707
+       708       705       709       710       709       711       712       710
+       712       711       712       709       713       714       713       715
+       716       714       716       715       716       713       717       718
+       717       719       720       718       720       719       720       717
+       721       722       721       723       724       722       724       723
+       724       721       725       726       725       727       728       726
+       728       727       728       725       729       730       729       731
+       732       730       732       731       732       729       733       734
+       733       735       736       734       736       735       736       733
+       737       738       737       739       740       738       740       739
+       740       737       741       742       741       743       744       742
+       744       743       744       741       745       746       745       747
+       748       746       748       747       748       745       749       750
+       749       751       752       750       752       751       752       749
+       753       754       753       755       756       754       756       755
+       756       753       757       758       757       759       760       758
+       760       759       760       757       761       762       761       763
+       764       762       764       763       764       761       765       766
+       765       767       768       766       768       767       768       765
+       769       770       769       771       772       770       772       771
+       772       769       773       774       773       775       776       774
+       776       775       776       773       777       778       777       779
+       780       778       780       779       780       777       781       782
+       781       783       784       782       784       783       784       781
+       785       786       785       787       788       786       788       787
+       788       785       789       790       789       791       792       790
+       792       791       792       789       793       794       793       795
+       796       794       796       795       796       793       797       798
+       797       799       800       798       800       799       800       797
+       801       802       801       803       804       802       804       803
+       804       801       805       806       805       807       808       806
+       808       807       808       805       809       810       809       811
+       812       810       812       811       812       809       813       814
+       813       815       816       814       816       815       816       813
+       817       818       817       819       820       818       820       819
+       820       817       821       822       821       823       824       822
+       824       823       824       821       825       826       825       827
+       828       826       828       827       828       825       829       830
+       829       831       832       830       832       831       832       829
+       833       834       833       835       836       834       836       835
+       836       833       837       838       837       839       840       838
+       840       839       840       837       841       842       841       843
+       844       842       844       843       844       841       845       846
+       845       847       848       846       848       847       848       845
+       849       850       849       851       852       850       852       851
+       852       849       853       854       853       855       856       854
+       856       855       856       853       857       858       857       859
+       860       858       860       859       860       857       861       862
+       861       863       864       862       864       863       864       861
+
+       216 !NTHETA
+         2         1         3         6         5         7        10         9        11
+        14        13        15        18        17        19        22        21        23
+        26        25        27        30        29        31        34        33        35
+        38        37        39        42        41        43        46        45        47
+        50        49        51        54        53        55        58        57        59
+        62        61        63        66        65        67        70        69        71
+        74        73        75        78        77        79        82        81        83
+        86        85        87        90        89        91        94        93        95
+        98        97        99       102       101       103       106       105       107
+       110       109       111       114       113       115       118       117       119
+       122       121       123       126       125       127       130       129       131
+       134       133       135       138       137       139       142       141       143
+       146       145       147       150       149       151       154       153       155
+       158       157       159       162       161       163       166       165       167
+       170       169       171       174       173       175       178       177       179
+       182       181       183       186       185       187       190       189       191
+       194       193       195       198       197       199       202       201       203
+       206       205       207       210       209       211       214       213       215
+       218       217       219       222       221       223       226       225       227
+       230       229       231       234       233       235       238       237       239
+       242       241       243       246       245       247       250       249       251
+       254       253       255       258       257       259       262       261       263
+       266       265       267       270       269       271       274       273       275
+       278       277       279       282       281       283       286       285       287
+       290       289       291       294       293       295       298       297       299
+       302       301       303       306       305       307       310       309       311
+       314       313       315       318       317       319       322       321       323
+       326       325       327       330       329       331       334       333       335
+       338       337       339       342       341       343       346       345       347
+       350       349       351       354       353       355       358       357       359
+       362       361       363       366       365       367       370       369       371
+       374       373       375       378       377       379       382       381       383
+       386       385       387       390       389       391       394       393       395
+       398       397       399       402       401       403       406       405       407
+       410       409       411       414       413       415       418       417       419
+       422       421       423       426       425       427       430       429       431
+       434       433       435       438       437       439       442       441       443
+       446       445       447       450       449       451       454       453       455
+       458       457       459       462       461       463       466       465       467
+       470       469       471       474       473       475       478       477       479
+       482       481       483       486       485       487       490       489       491
+       494       493       495       498       497       499       502       501       503
+       506       505       507       510       509       511       514       513       515
+       518       517       519       522       521       523       526       525       527
+       530       529       531       534       533       535       538       537       539
+       542       541       543       546       545       547       550       549       551
+       554       553       555       558       557       559       562       561       563
+       566       565       567       570       569       571       574       573       575
+       578       577       579       582       581       583       586       585       587
+       590       589       591       594       593       595       598       597       599
+       602       601       603       606       605       607       610       609       611
+       614       613       615       618       617       619       622       621       623
+       626       625       627       630       629       631       634       633       635
+       638       637       639       642       641       643       646       645       647
+       650       649       651       654       653       655       658       657       659
+       662       661       663       666       665       667       670       669       671
+       674       673       675       678       677       679       682       681       683
+       686       685       687       690       689       691       694       693       695
+       698       697       699       702       701       703       706       705       707
+       710       709       711       714       713       715       718       717       719
+       722       721       723       726       725       727       730       729       731
+       734       733       735       738       737       739       742       741       743
+       746       745       747       750       749       751       754       753       755
+       758       757       759       762       761       763       766       765       767
+       770       769       771       774       773       775       778       777       779
+       782       781       783       786       785       787       790       789       791
+       794       793       795       798       797       799       802       801       803
+       806       805       807       810       809       811       814       813       815
+       818       817       819       822       821       823       826       825       827
+       830       829       831       834       833       835       838       837       839
+       842       841       843       846       845       847       850       849       851
+       854       853       855       858       857       859       862       861       863
+
+         0 !NPHI
+
+         0 !NIMPHI
+
+         0 !NDON
+
+         0 !NACC
+
+         0 !NNB
+

@@ -1,0 +1,1403 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               8
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 11:52:28.152
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login5
+ **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2286832
+  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
+                                           /39_gw_p44/0102_common_runs_speed/vsi
+                                           te_forces/cases/TIP4P_64_molecules/pu
+                                           ll_request/np8
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   b7eaf01ad5
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 11:14:12
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/build
+ CP2K| Program executable     /scratch/hpc-prf-dyncrys/eprop2d1_Jan/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_vsite_install/bin/cp2k.p
+ CP2K|                        smp
+ CP2K| Data directory path    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/39_gw_p44/01
+ CP2K|                        02_common_runs_speed/cp2k_master/data
+ CP2K| Input file name                                    TIP4P_64_molecules.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                    water_tip4p.pdb
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                         TIP4P_64_molecules
+ GLOBAL| Run type                                                             MD
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             8
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527666912     527666912     527666912     527666912
+ MEMORY| MemFree             346206412     346206412     346206412     346206412
+ MEMORY| Buffers               1029656       1029656       1029656       1029656
+ MEMORY| Cached               87213212      87213212      87213212      87213212
+ MEMORY| Slab                 45795484      45795484      45795484      45795484
+ MEMORY| SReclaimable         22196192      22196192      22196192      22196192
+ MEMORY| MemLikelyFree       449141572     449141572     449141572     449141572
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+
+                      ************* ******** ***********   
+                     ************* **********************  
+                     ****     **** ****      ***********   
+                     ******** ****  *******     ****       
+                     *******  ****   *******   ****        
+                     ****     ****       ****  ****        
+                     ****     **** **********  ****        
+                      ****     **** ********    ****       
+                     FRONTIERS IN SIMULATION TECHNOLOGY    
+                                                           
+                        C.J. Mundy, S. Balasubramanian,    
+                     Ken Bagchi, J. Hutter, Ari Seitsonen  
+                      IFW Kuo, T. Laino, J. VandeVondele   
+                                 Version 1.0               
+
+                                                           
+
+
+ EWALD| Summation is done by:                                               SPME
+ EWALD| Alpha parameter [       ANGSTROM^-1]                              0.4400
+ EWALD| Real Space Cutoff [          ANGSTROM]                            7.6680
+ EWALD| G-space max. Miller index                         24        24        24
+ EWALD| Spline interpolation order                                             6
+
+ CELL| Volume [angstrom^3]:                                          2097.152000
+ CELL| Vector a [angstrom]:      12.800     0.000     0.000   |a| =    12.800000
+ CELL| Vector b [angstrom]:       0.000    12.800     0.000   |b| =    12.800000
+ CELL| Vector c [angstrom]:       0.000     0.000    12.800   |c| =    12.800000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                      2097.152000
+ CELL_REF| Vector a [angstrom    12.800     0.000     0.000   |a| =    12.800000
+ CELL_REF| Vector b [angstrom     0.000    12.800     0.000   |b| =    12.800000
+ CELL_REF| Vector c [angstrom     0.000     0.000    12.800   |c| =    12.800000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (OW) -> OVERWRITING                                                   ***
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (HW) -> OVERWRITING                                                   ***
+
+
+ *** WARNING in force_fields_all.F:3614 :: Found multiple Charge terms for ***
+ *** (MW) -> OVERWRITING                                                   ***
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 6 splines for NONBONDED14 interactions 
+              Due to 3 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6
+ SPLINE_INFO| Number of unique splines computed:            1
+
+ SPLINE_INFO| Generating 6 splines for NONBONDED interactions 
+              Due to 3 different atomic kinds
+  ...1  ...2  ...3  ...4  ...5  ...6
+ SPLINE_INFO| Number of unique splines computed:            2
+
+
+ MOLECULE KIND INFORMATION
+
+     1. Molecule kind: MOL1                      Number of atoms:              4
+                     Atom         Atomic kind name
+                        1                       OW
+                        2                       HW
+                        3                       HW
+                        4                       MW
+
+        The name was automatically generated: T
+        Number of molecules:     64
+        Molecule list:                1         2         3         4         5
+                                      6         7         8         9        10
+                                     11        12        13        14        15
+                                     16        17        18        19        20
+                                     21        22        23        24        25
+                                     26        27        28        29        30
+                                     31        32        33        34        35
+                                     36        37        38        39        40
+                                     41        42        43        44        45
+                                     46        47        48        49        50
+                                     51        52        53        54        55
+                                     56        57        58        59        60
+                                     61        62        63        64
+        Number of bonds:            3
+
+
+ MOLECULE KIND SET INFORMATION               Total Number of bonds:          192
+                                             Total Number of bends:            0
+                                             Total Number of Urey-Bradley:     0
+                                             Total Number of torsions:         0
+                                             Total Number of improper:         0
+                                              Total Number of opbends:         0
+
+
+ MODULE FIST: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Name            X             Y             Z       q(eff)     Mass
+      1    1 OW           1.600000      1.600000      1.600000   0.0000  15.9900
+      2    2 HW           1.934000      0.814000      1.168000   0.5200   1.0000
+      3    2 HW           0.691000      1.389000      1.813000   0.5200   1.0000
+      4    3 MW           1.526000      1.472000      1.572000  -1.0400   0.0000
+      5    1 OW           1.600000      1.600000      4.800000   0.0000  15.9900
+      6    2 HW           1.224000      0.720000      4.796000   0.5200   1.0000
+      7    2 HW           1.158000      2.046000      5.523000   0.5200   1.0000
+      8    3 MW           1.495000      1.544000      4.892000  -1.0400   0.0000
+      9    1 OW           1.600000      1.600000      8.000000   0.0000  15.9900
+     10    2 HW           1.410000      0.867000      8.585000   0.5200   1.0000
+     11    2 HW           2.552000      1.690000      8.031000   0.5200   1.0000
+     12    3 MW           1.698000      1.518000      8.079000  -1.0400   0.0000
+     13    1 OW           1.600000      1.600000     11.200000   0.0000  15.9900
+     14    2 HW           0.913000      1.119000     11.660000   0.5200   1.0000
+     15    2 HW           1.367000      1.525000     10.275000   0.5200   1.0000
+     16    3 MW           1.482000      1.529000     11.140000  -1.0400   0.0000
+     17    1 OW           1.600000      4.800000      1.600000   0.0000  15.9900
+     18    2 HW           1.423000      3.861000      1.653000   0.5200   1.0000
+     19    2 HW           2.343000      4.870000      1.001000   0.5200   1.0000
+     20    3 MW           1.672000      4.689000      1.530000  -1.0400   0.0000
+     21    1 OW           1.600000      4.800000      4.800000   0.0000  15.9900
+     22    2 HW           2.390000      5.335000      4.884000   0.5200   1.0000
+     23    2 HW           1.900000      3.992000      4.383000   0.5200   1.0000
+     24    3 MW           1.740000      4.765000      4.757000  -1.0400   0.0000
+     25    1 OW           1.600000      4.800000      8.000000   0.0000  15.9900
+     26    2 HW           0.769000      4.332000      7.915000   0.5200   1.0000
+     27    2 HW           1.760000      4.837000      8.943000   0.5200   1.0000
+     28    3 MW           1.514000      4.745000      8.110000  -1.0400   0.0000
+     29    1 OW           1.600000      4.800000     11.200000   0.0000  15.9900
+     30    2 HW           1.510000      3.871000     10.986000   0.5200   1.0000
+     31    2 HW           0.700000      5.113000     11.290000   0.5200   1.0000
+     32    3 MW           1.473000      4.721000     11.184000  -1.0400   0.0000
+     33    1 OW           1.600000      8.000000      1.600000   0.0000  15.9900
+     34    2 HW           1.380000      8.361000      2.459000   0.5200   1.0000
+     35    2 HW           0.780000      8.035000      1.107000   0.5200   1.0000
+     36    3 MW           1.467000      8.051000      1.647000  -1.0400   0.0000
+     37    1 OW           1.600000      8.000000      4.800000   0.0000  15.9900
+     38    2 HW           1.298000      8.647000      4.163000   0.5200   1.0000
+     39    2 HW           0.883000      7.369000      4.859000   0.5200   1.0000
+     40    3 MW           1.470000      8.002000      4.726000  -1.0400   0.0000
+     41    1 OW           1.600000      8.000000      8.000000   0.0000  15.9900
+     42    2 HW           1.125000      8.637000      7.467000   0.5200   1.0000
+     43    2 HW           2.151000      8.531000      8.575000   0.5200   1.0000
+     44    3 MW           1.610000      8.150000      8.005000  -1.0400   0.0000
+     45    1 OW           1.600000      8.000000     11.200000   0.0000  15.9900
+     46    2 HW           2.117000      8.196000     11.981000   0.5200   1.0000
+     47    2 HW           1.917000      7.145000     10.910000   0.5200   1.0000
+     48    3 MW           1.707000      7.916000     11.263000  -1.0400   0.0000
+     49    1 OW           1.600000     11.200000      1.600000   0.0000  15.9900
+     50    2 HW           1.850000     11.384000      2.506000   0.5200   1.0000
+     51    2 HW           2.257000     11.654000      1.073000   0.5200   1.0000
+     52    3 MW           1.716000     11.282000      1.648000  -1.0400   0.0000
+     53    1 OW           1.600000     11.200000      4.800000   0.0000  15.9900
+     54    2 HW           1.233000     10.386000      4.456000   0.5200   1.0000
+     55    2 HW           2.095000     11.568000      4.068000   0.5200   1.0000
+     56    3 MW           1.616000     11.143000      4.662000  -1.0400   0.0000
+     57    1 OW           1.600000     11.200000      8.000000   0.0000  15.9900
+     58    2 HW           0.779000     10.782000      8.260000   0.5200   1.0000
+     59    2 HW           1.331000     11.931000      7.444000   0.5200   1.0000
+     60    3 MW           1.461000     11.240000      7.962000  -1.0400   0.0000
+     61    1 OW           1.600000     11.200000     11.200000   0.0000  15.9900
+     62    2 HW           2.122000     11.404000     11.976000   0.5200   1.0000
+     63    2 HW           1.447000     12.048000     10.784000   0.5200   1.0000
+     64    3 MW           1.647000     11.335000     11.246000  -1.0400   0.0000
+     65    1 OW           4.800000      1.600000      1.600000   0.0000  15.9900
+     66    2 HW           5.645000      1.862000      1.235000   0.5200   1.0000
+     67    2 HW           4.821000      1.915000      2.504000   0.5200   1.0000
+     68    3 MW           4.911000      1.674000      1.669000  -1.0400   0.0000
+     69    1 OW           4.800000      1.600000      4.800000   0.0000  15.9900
+     70    2 HW           4.756000      0.902000      5.454000   0.5200   1.0000
+     71    2 HW           5.569000      1.387000      4.272000   0.5200   1.0000
+     72    3 MW           4.893000      1.483000      4.816000  -1.0400   0.0000
+     73    1 OW           4.800000      1.600000      8.000000   0.0000  15.9900
+     74    2 HW           5.728000      1.569000      7.766000   0.5200   1.0000
+     75    2 HW           4.410000      0.859000      7.536000   0.5200   1.0000
+     76    3 MW           4.869000      1.501000      7.911000  -1.0400   0.0000
+     77    1 OW           4.800000      1.600000     11.200000   0.0000  15.9900
+     78    2 HW           4.051000      1.890000     11.721000   0.5200   1.0000
+     79    2 HW           4.472000      0.849000     10.705000   0.5200   1.0000
+     80    3 MW           4.662000      1.541000     11.203000  -1.0400   0.0000
+     81    1 OW           4.800000      4.800000      1.600000   0.0000  15.9900
+     82    2 HW           5.132000      3.905000      1.534000   0.5200   1.0000
+     83    2 HW           4.968000      5.052000      2.508000   0.5200   1.0000
+     84    3 MW           4.864000      4.718000      1.708000  -1.0400   0.0000
+     85    1 OW           4.800000      4.800000      4.800000   0.0000  15.9900
+     86    2 HW           4.985000      5.006000      3.884000   0.5200   1.0000
+     87    2 HW           3.878000      5.028000      4.916000   0.5200   1.0000
+     88    3 MW           4.706000      4.856000      4.698000  -1.0400   0.0000
+     89    1 OW           4.800000      4.800000      8.000000   0.0000  15.9900
+     90    2 HW           4.843000      3.953000      8.444000   0.5200   1.0000
+     91    2 HW           4.207000      4.655000      7.263000   0.5200   1.0000
+     92    3 MW           4.730000      4.673000      7.962000  -1.0400   0.0000
+     93    1 OW           4.800000      4.800000     11.200000   0.0000  15.9900
+     94    2 HW           4.782000      5.050000     12.124000   0.5200   1.0000
+     95    2 HW           5.543000      5.281000     10.836000   0.5200   1.0000
+     96    3 MW           4.893000      4.894000     11.272000  -1.0400   0.0000
+     97    1 OW           4.800000      8.000000      1.600000   0.0000  15.9900
+     98    2 HW           4.263000      7.741000      2.349000   0.5200   1.0000
+     99    2 HW           4.244000      8.600000      1.102000   0.5200   1.0000
+    100    3 MW           4.660000      8.044000      1.632000  -1.0400   0.0000
+    101    1 OW           4.800000      8.000000      4.800000   0.0000  15.9900
+    102    2 HW           4.883000      8.929000      5.015000   0.5200   1.0000
+    103    2 HW           5.402000      7.560000      5.400000   0.5200   1.0000
+    104    3 MW           4.888000      8.063000      4.904000  -1.0400   0.0000
+    105    1 OW           4.800000      8.000000      8.000000   0.0000  15.9900
+    106    2 HW           5.183000      7.427000      7.336000   0.5200   1.0000
+    107    2 HW           5.429000      7.985000      8.722000   0.5200   1.0000
+    108    3 MW           4.930000      7.925000      8.007000  -1.0400   0.0000
+    109    1 OW           4.800000      8.000000     11.200000   0.0000  15.9900
+    110    2 HW           5.317000      8.712000     11.577000   0.5200   1.0000
+    111    2 HW           3.904000      8.337000     11.184000   0.5200   1.0000
+    112    3 MW           4.752000      8.134000     11.246000  -1.0400   0.0000
+    113    1 OW           4.800000     11.200000      1.600000   0.0000  15.9900
+    114    2 HW           5.424000     10.632000      2.051000   0.5200   1.0000
+    115    2 HW           4.192000     10.597000      1.172000   0.5200   1.0000
+    116    3 MW           4.802000     11.050000      1.603000  -1.0400   0.0000
+    117    1 OW           4.800000     11.200000      4.800000   0.0000  15.9900
+    118    2 HW           4.087000     11.809000      4.607000   0.5200   1.0000
+    119    2 HW           5.568000     11.590000      4.381000   0.5200   1.0000
+    120    3 MW           4.807000     11.328000      4.722000  -1.0400   0.0000
+    121    1 OW           4.800000     11.200000      8.000000   0.0000  15.9900
+    122    2 HW           5.670000     11.590000      8.088000   0.5200   1.0000
+    123    2 HW           4.963000     10.258000      7.945000   0.5200   1.0000
+    124    3 MW           4.932000     11.129000      8.004000  -1.0400   0.0000
+    125    1 OW           4.800000     11.200000     11.200000   0.0000  15.9900
+    126    2 HW           5.623000     11.603000     10.924000   0.5200   1.0000
+    127    2 HW           4.827000     11.230000     12.156000   0.5200   1.0000
+    128    3 MW           4.909000     11.255000     11.287000  -1.0400   0.0000
+    129    1 OW           8.000000      1.600000      1.600000   0.0000  15.9900
+    130    2 HW           7.429000      1.209000      2.262000   0.5200   1.0000
+    131    2 HW           7.722000      2.515000      1.554000   0.5200   1.0000
+    132    3 MW           7.891000      1.667000      1.679000  -1.0400   0.0000
+    133    1 OW           8.000000      1.600000      4.800000   0.0000  15.9900
+    134    2 HW           8.691000      1.479000      5.452000   0.5200   1.0000
+    135    2 HW           7.278000      1.053000      5.111000   0.5200   1.0000
+    136    3 MW           7.996000      1.515000      4.923000  -1.0400   0.0000
+    137    1 OW           8.000000      1.600000      8.000000   0.0000  15.9900
+    138    2 HW           7.171000      1.985000      7.715000   0.5200   1.0000
+    139    2 HW           7.917000      0.670000      7.789000   0.5200   1.0000
+    140    3 MW           7.883000      1.530000      7.937000  -1.0400   0.0000
+    141    1 OW           8.000000      1.600000     11.200000   0.0000  15.9900
+    142    2 HW           7.243000      1.430000     11.760000   0.5200   1.0000
+    143    2 HW           7.698000      2.269000     10.586000   0.5200   1.0000
+    144    3 MW           7.864000      1.664000     11.193000  -1.0400   0.0000
+    145    1 OW           8.000000      4.800000      1.600000   0.0000  15.9900
+    146    2 HW           7.196000      4.298000      1.466000   0.5200   1.0000
+    147    2 HW           8.467000      4.732000      0.767000   0.5200   1.0000
+    148    3 MW           7.957000      4.727000      1.476000  -1.0400   0.0000
+    149    1 OW           8.000000      4.800000      4.800000   0.0000  15.9900
+    150    2 HW           7.808000      4.169000      5.494000   0.5200   1.0000
+    151    2 HW           8.907000      4.618000      4.554000   0.5200   1.0000
+    152    3 MW           8.092000      4.696000      4.857000  -1.0400   0.0000
+    153    1 OW           8.000000      4.800000      8.000000   0.0000  15.9900
+    154    2 HW           8.271000      4.190000      7.314000   0.5200   1.0000
+    155    2 HW           8.719000      4.786000      8.632000   0.5200   1.0000
+    156    3 MW           8.127000      4.720000      7.993000  -1.0400   0.0000
+    157    1 OW           8.000000      4.800000     11.200000   0.0000  15.9900
+    158    2 HW           7.069000      4.940000     11.027000   0.5200   1.0000
+    159    2 HW           8.442000      5.143000     10.424000   0.5200   1.0000
+    160    3 MW           7.937000      4.862000     11.079000  -1.0400   0.0000
+    161    1 OW           8.000000      8.000000      1.600000   0.0000  15.9900
+    162    2 HW           8.127000      7.353000      0.906000   0.5200   1.0000
+    163    2 HW           7.341000      7.610000      2.175000   0.5200   1.0000
+    164    3 MW           7.932000      7.867000      1.585000  -1.0400   0.0000
+    165    1 OW           8.000000      8.000000      4.800000   0.0000  15.9900
+    166    2 HW           7.436000      7.419000      4.290000   0.5200   1.0000
+    167    2 HW           7.828000      8.873000      4.446000   0.5200   1.0000
+    168    3 MW           7.906000      8.037000      4.689000  -1.0400   0.0000
+    169    1 OW           8.000000      8.000000      8.000000   0.0000  15.9900
+    170    2 HW           7.260000      8.267000      8.545000   0.5200   1.0000
+    171    2 HW           7.853000      8.440000      7.163000   0.5200   1.0000
+    172    3 MW           7.886000      8.091000      7.963000  -1.0400   0.0000
+    173    1 OW           8.000000      8.000000     11.200000   0.0000  15.9900
+    174    2 HW           7.104000      7.875000     10.888000   0.5200   1.0000
+    175    2 HW           8.014000      7.583000     12.062000   0.5200   1.0000
+    176    3 MW           7.887000      7.931000     11.270000  -1.0400   0.0000
+    177    1 OW           8.000000     11.200000      1.600000   0.0000  15.9900
+    178    2 HW           7.126000     11.498000      1.348000   0.5200   1.0000
+    179    2 HW           8.054000     11.381000      2.538000   0.5200   1.0000
+    180    3 MW           7.895000     11.261000      1.688000  -1.0400   0.0000
+    181    1 OW           8.000000     11.200000      4.800000   0.0000  15.9900
+    182    2 HW           7.128000     11.246000      5.192000   0.5200   1.0000
+    183    2 HW           7.837000     11.037000      3.871000   0.5200   1.0000
+    184    3 MW           7.868000     11.185000      4.731000  -1.0400   0.0000
+    185    1 OW           8.000000     11.200000      8.000000   0.0000  15.9900
+    186    2 HW           7.709000     12.016000      8.407000   0.5200   1.0000
+    187    2 HW           8.394000     10.701000      8.716000   0.5200   1.0000
+    188    3 MW           8.013000     11.241000      8.144000  -1.0400   0.0000
+    189    1 OW           8.000000     11.200000     11.200000   0.0000  15.9900
+    190    2 HW           7.339000     10.869000     10.592000   0.5200   1.0000
+    191    2 HW           7.997000     10.573000     11.923000   0.5200   1.0000
+    192    3 MW           7.915000     11.077000     11.215000  -1.0400   0.0000
+    193    1 OW          11.200000      1.600000      1.600000   0.0000  15.9900
+    194    2 HW          11.191000      2.187000      2.356000   0.5200   1.0000
+    195    2 HW          12.067000      1.195000      1.621000   0.5200   1.0000
+    196    3 MW          11.310000      1.623000      1.699000  -1.0400   0.0000
+    197    1 OW          11.200000      1.600000      4.800000   0.0000  15.9900
+    198    2 HW          10.824000      2.134000      5.500000   0.5200   1.0000
+    199    2 HW          10.447000      1.164000      4.400000   0.5200   1.0000
+    200    3 MW          11.056000      1.613000      4.838000  -1.0400   0.0000
+    201    1 OW          11.200000      1.600000      8.000000   0.0000  15.9900
+    202    2 HW          11.580000      2.213000      8.630000   0.5200   1.0000
+    203    2 HW          10.456000      2.071000      7.626000   0.5200   1.0000
+    204    3 MW          11.153000      1.739000      8.033000  -1.0400   0.0000
+    205    1 OW          11.200000      1.600000     11.200000   0.0000  15.9900
+    206    2 HW          10.628000      0.959000     10.777000   0.5200   1.0000
+    207    2 HW          10.605000      2.161000     11.698000   0.5200   1.0000
+    208    3 MW          11.051000      1.590000     11.210000  -1.0400   0.0000
+    209    1 OW          11.200000      4.800000      1.600000   0.0000  15.9900
+    210    2 HW          11.992000      4.728000      2.133000   0.5200   1.0000
+    211    2 HW          11.207000      5.703000      1.282000   0.5200   1.0000
+    212    3 MW          11.302000      4.906000      1.628000  -1.0400   0.0000
+    213    1 OW          11.200000      4.800000      4.800000   0.0000  15.9900
+    214    2 HW          10.265000      4.882000      4.611000   0.5200   1.0000
+    215    2 HW          11.625000      4.882000      3.946000   0.5200   1.0000
+    216    3 MW          11.135000      4.821000      4.667000  -1.0400   0.0000
+    217    1 OW          11.200000      4.800000      8.000000   0.0000  15.9900
+    218    2 HW          11.572000      4.213000      8.658000   0.5200   1.0000
+    219    2 HW          11.935000      5.014000      7.426000   0.5200   1.0000
+    220    3 MW          11.342000      4.752000      8.011000  -1.0400   0.0000
+    221    1 OW          11.200000      4.800000     11.200000   0.0000  15.9900
+    222    2 HW          12.136000      4.624000     11.105000   0.5200   1.0000
+    223    2 HW          10.777000      4.173000     10.613000   0.5200   1.0000
+    224    3 MW          11.266000      4.697000     11.113000  -1.0400   0.0000
+    225    1 OW          11.200000      8.000000      1.600000   0.0000  15.9900
+    226    2 HW          11.119000      8.001000      0.646000   0.5200   1.0000
+    227    2 HW          11.762000      7.250000      1.792000   0.5200   1.0000
+    228    3 MW          11.262000      7.904000      1.502000  -1.0400   0.0000
+    229    1 OW          11.200000      8.000000      4.800000   0.0000  15.9900
+    230    2 HW          11.260000      7.182000      5.294000   0.5200   1.0000
+    231    2 HW          11.960000      8.508000      5.083000   0.5200   1.0000
+    232    3 MW          11.305000      7.960000      4.899000  -1.0400   0.0000
+    233    1 OW          11.200000      8.000000      8.000000   0.0000  15.9900
+    234    2 HW          11.357000      8.859000      8.392000   0.5200   1.0000
+    235    2 HW          12.046000      7.555000      8.050000   0.5200   1.0000
+    236    3 MW          11.328000      8.053000      8.057000  -1.0400   0.0000
+    237    1 OW          11.200000      8.000000     11.200000   0.0000  15.9900
+    238    2 HW          10.507000      7.854000     11.844000   0.5200   1.0000
+    239    2 HW          11.605000      7.140000     11.084000   0.5200   1.0000
+    240    3 MW          11.163000      7.871000     11.268000  -1.0400   0.0000
+    241    1 OW          11.200000     11.200000      1.600000   0.0000  15.9900
+    242    2 HW          12.140000     11.310000      1.455000   0.5200   1.0000
+    243    2 HW          10.793000     11.874000      1.056000   0.5200   1.0000
+    244    3 MW          11.268000     11.300000      1.512000  -1.0400   0.0000
+    245    1 OW          11.200000     11.200000      4.800000   0.0000  15.9900
+    246    2 HW          11.295000     10.326000      4.422000   0.5200   1.0000
+    247    2 HW          10.420000     11.561000      4.378000   0.5200   1.0000
+    248    3 MW          11.112000     11.134000      4.698000  -1.0400   0.0000
+    249    1 OW          11.200000     11.200000      8.000000   0.0000  15.9900
+    250    2 HW          11.605000     10.349000      8.169000   0.5200   1.0000
+    251    2 HW          10.687000     11.383000      8.787000   0.5200   1.0000
+    252    3 MW          11.186000     11.114000      8.122000  -1.0400   0.0000
+    253    1 OW          11.200000     11.200000     11.200000   0.0000  15.9900
+    254    2 HW          10.961000     11.492000     12.080000   0.5200   1.0000
+    255    2 HW          10.600000     10.477000     11.016000   0.5200   1.0000
+    256    3 MW          11.093000     11.145000     11.289000  -1.0400   0.0000
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 1 ***
+ *** and 4 is only 0.150 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 5 ***
+ *** and 8 is only 0.150 angstrom and thus smaller than the threshold of   ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms 9 ***
+ *** and 12 is only 0.150 angstrom and thus smaller than the threshold of  ***
+ *** 0.500 angstrom                                                        ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 13 and 16 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 17 and 20 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 21 and 24 is only 0.151 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 25 and 28 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 29 and 32 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 33 and 36 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 37 and 40 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 41 and 44 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 45 and 48 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 49 and 52 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 53 and 56 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 57 and 60 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 61 and 64 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 65 and 68 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 69 and 72 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 73 and 76 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 77 and 80 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 81 and 84 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 85 and 88 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 89 and 92 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms  ***
+ *** 93 and 96 is only 0.151 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                    ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms   ***
+ *** 97 and 100 is only 0.150 angstrom and thus smaller than the threshold ***
+ *** of 0.500 angstrom                                                     ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 101 and 104 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 105 and 108 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 109 and 112 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 113 and 116 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 117 and 120 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 121 and 124 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 125 and 128 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 129 and 132 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 133 and 136 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 137 and 140 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 141 and 144 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 145 and 148 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 149 and 152 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 153 and 156 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 157 and 160 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 161 and 164 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 165 and 168 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 169 and 172 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 173 and 176 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 177 and 180 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 181 and 184 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 185 and 188 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 189 and 192 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 193 and 196 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 197 and 200 is only 0.149 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 201 and 204 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 205 and 208 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 209 and 212 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 213 and 216 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 217 and 220 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 221 and 224 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 225 and 228 is only 0.151 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 229 and 232 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 233 and 236 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 237 and 240 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 241 and 244 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 245 and 248 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 249 and 252 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ *** WARNING in particle_methods.F:722 :: The distance between the atoms ***
+ *** 253 and 256 is only 0.150 angstrom and thus smaller than the        ***
+ *** threshold of 0.500 angstrom                                         ***
+
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Grid distributed over                                     8 processors
+ PW_GRID| Real space group dimensions                                     8    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                      4.1
+ PW_GRID| spherical cutoff:                                                  YES
+ PW_GRID| Grid points within cutoff                                         2749
+ PW_GRID|   Bounds   1            -12      11                Points:          24
+ PW_GRID|   Bounds   2            -12      11                Points:          24
+ PW_GRID|   Bounds   3            -12      11                Points:          24
+ PW_GRID| Volume element (a.u.^3)   1.024         Volume (a.u.^3)     14152.2834
+ PW_GRID| Grid span                                                    HALFSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                              343.6         362         321
+ PW_GRID|   G-Rays                                  46.6          48          46
+ PW_GRID|   Real Space Points                     1728.0        1728        1728
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1            -12      11                Points:          24
+ RS_GRID|   Bounds   2            -12      11                Points:          24
+ RS_GRID|   Bounds   3            -12      11                Points:          24
+ RS_GRID| Real space distribution over                                  8 groups
+ RS_GRID| Real space distribution along direction                              3
+ RS_GRID| Border size                                                          3
+ RS_GRID|   Distribution                         Average         Max         Min
+ RS_GRID|   Planes                                   9.0           9           9
+
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                       NVE
+ MD_PAR| Number of time steps                                                 10
+ MD_PAR| Time step [fs]                                                 1.000000
+ MD_PAR| Temperature [K]                                              100.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Constraints activated
+ MD_PAR| Tolerance for shake                                            0.000001
+ MD_PAR| Print MD information every                                    1 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates          1                     TIP4P_64_molecules-pos-1.xyz
+ MD_PAR| Velocities           1                     TIP4P_64_molecules-vel-1.xyz
+ MD_PAR| Energies             1                        TIP4P_64_molecules-1.ener
+ MD_PAR| Dump                20                     TIP4P_64_molecules-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.92482605918E+08   1.92644424304E+08   1.92883861204E+08
+ ROT|      x             -0.379321559865      0.308913416477      0.872174096922
+ ROT|      y             -0.845081395035     -0.499500623973     -0.190621516141
+ ROT|      z              0.376765961820     -0.809364953387      0.450528336780
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                        256
+ DOF| Number of intramolecular constraints                                   384
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    3
+ DOF| Degrees of freedom                                                     381
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                      100.000000
+ MD_VEL| COM velocity             0.0000000000    -0.0000000000     0.0000000000
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -4.11635264      -5.35843183       2.49005433
+ MM_DIPOLE| Moment [Debye]        -10.46272380     -13.61977391       6.32908620
+ MM_DIPOLE| Derivative [a.u.]       0.00217530       0.00087593       0.00319488
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.015803894828867
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                           0.158038948289E-01
+ MD_INI| Kinetic energy [hartree]                             0.603278322896E-01
+ MD_INI| Temperature [K]                                              100.000000
+ MD_INI| Cell volume [bohr^3]                                 1.415228336760E+04
+ MD_INI| Cell volume [ang^3]                                  2.097152000000E+03
+ MD_INI| Cell lengths [bohr]      2.41884945E+01  2.41884945E+01  2.41884945E+01
+ MD_INI| Cell lengths [ang]       1.28000000E+01  1.28000000E+01  1.28000000E+01
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+ --------------------------
+ MD STEP:            1 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -4.00098441      -5.32902479       2.53150731
+ MM_DIPOLE| Moment [Debye]        -10.16948703     -13.54502867       6.43444916
+ MM_DIPOLE| Derivative [a.u.]       0.00217530       0.00087593       0.00319488
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.026029018202099
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               1
+ MD| Time [fs]                                                          1.000000
+ MD| Conserved quantity [hartree]                             0.670989081973E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.037909             0.037909
+ MD| Energy drift per atom [K]          -0.111419344313E+02   0.000000000000E+00
+ MD| Potential energy [hartree]          0.260290182021E-01   0.260290182021E-01
+ MD| Kinetic energy [hartree]            0.410698899952E-01   0.410698899952E-01
+ MD| Temperature [K]                              68.077848            68.077848
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     296
+
+ --------------------------
+ MD STEP:            2 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -3.95691318      -5.37999730       2.62808558
+ MM_DIPOLE| Moment [Debye]        -10.05746915     -13.67458786       6.67992660
+ MM_DIPOLE| Derivative [a.u.]       0.00133861      -0.00141233       0.00253968
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.017071325339680
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               2
+ MD| Time [fs]                                                          2.000000
+ MD| Conserved quantity [hartree]                             0.670980176385E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.011551             0.024730
+ MD| Energy drift per atom [K]          -0.111430329309E+02  -0.557151646544E+01
+ MD| Potential energy [hartree]          0.170713253397E-01   0.215501717709E-01
+ MD| Kinetic energy [hartree]            0.500266922988E-01   0.455482911470E-01
+ MD| Temperature [K]                              82.924730            75.501289
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     296
+
+ --------------------------
+ MD STEP:            3 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -3.91739552      -5.43459047       2.74125012
+ MM_DIPOLE| Moment [Debye]         -9.95702529     -13.81334984       6.96756216
+ MM_DIPOLE| Derivative [a.u.]       0.00120830      -0.00152769       0.00303903
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.001545351184415
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               3
+ MD| Time [fs]                                                          3.000000
+ MD| Conserved quantity [hartree]                             0.670912738358E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.013541             0.021000
+ MD| Energy drift per atom [K]          -0.111513513758E+02  -0.743146143558E+01
+ MD| Potential energy [hartree]          0.154535118442E-02   0.148818982421E-01
+ MD| Kinetic energy [hartree]            0.655459226514E-01   0.522141683151E-01
+ MD| Temperature [K]                             108.649557            86.550712
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     297
+
+ --------------------------
+ MD STEP:            4 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -3.88233078      -5.49196974       2.86944493
+ MM_DIPOLE| Moment [Debye]         -9.86789962     -13.95919336       7.29340082
+ MM_DIPOLE| Derivative [a.u.]       0.00107752      -0.00162179       0.00349722
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.020468129567751
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               4
+ MD| Time [fs]                                                          4.000000
+ MD| Conserved quantity [hartree]                             0.670730143612E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.013560             0.019140
+ MD| Energy drift per atom [K]          -0.111738743413E+02  -0.836706466200E+01
+ MD| Potential energy [hartree]         -0.204681295678E-01   0.604439128961E-02
+ MD| Kinetic energy [hartree]            0.875411439290E-01   0.610459122186E-01
+ MD| Temperature [K]                             145.109049           101.190296
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     297
+
+ --------------------------
+ MD STEP:            5 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -3.85133120      -5.55110565       3.01082121
+ MM_DIPOLE| Moment [Debye]         -9.78910655     -14.10950186       7.65274346
+ MM_DIPOLE| Derivative [a.u.]       0.00095362      -0.00168898       0.00390620
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.048742943557876
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000     0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               5
+ MD| Time [fs]                                                          5.000000
+ MD| Conserved quantity [hartree]                             0.670358189218E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.013417             0.017995
+ MD| Energy drift per atom [K]          -0.112197547193E+02  -0.893760267347E+01
+ MD| Potential energy [hartree]         -0.487429435579E-01  -0.491307567989E-02
+ MD| Kinetic energy [hartree]            0.115778762480E+00   0.719924822708E-01
+ MD| Temperature [K]                             191.916000           119.335437
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     297
+
+ --------------------------
+ MD STEP:            6 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -3.82365181      -5.61076948       3.16319336
+ MM_DIPOLE| Moment [Debye]         -9.71875258     -14.26115217       8.04003478
+ MM_DIPOLE| Derivative [a.u.]       0.00084587      -0.00172357       0.00425688
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.082817734527843
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               6
+ MD| Time [fs]                                                          6.000000
+ MD| Conserved quantity [hartree]                             0.669729724112E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.013463             0.017240
+ MD| Energy drift per atom [K]          -0.112972755583E+02  -0.933088148760E+01
+ MD| Potential energy [hartree]         -0.828177345278E-01  -0.178971854879E-01
+ MD| Kinetic energy [hartree]            0.149790706939E+00   0.849588530489E-01
+ MD| Temperature [K]                             248.294529           140.828619
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     298
+
+ --------------------------
+ MD STEP:            7 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -3.79812326      -5.66954341       3.32399068
+ MM_DIPOLE| Moment [Debye]         -9.65386547     -14.41054059       8.44874077
+ MM_DIPOLE| Derivative [a.u.]       0.00076565      -0.00171993       0.00453880
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.121916334505125
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               7
+ MD| Time [fs]                                                          7.000000
+ MD| Conserved quantity [hartree]                             0.668813232790E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.013355             0.016685
+ MD| Energy drift per atom [K]          -0.114103242788E+02  -0.962794474348E+01
+ MD| Potential energy [hartree]         -0.121916334505E+00  -0.327570639189E-01
+ MD| Kinetic energy [hartree]            0.188797657784E+00   0.997929680110E-01
+ MD| Temperature [K]                             312.952829           165.417792
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     298
+
+ --------------------------
+ MD STEP:            8 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -3.77313649      -5.72582383       3.49021334
+ MM_DIPOLE| Moment [Debye]         -9.59035544     -14.55359112       8.87123659
+ MM_DIPOLE| Derivative [a.u.]       0.00072559      -0.00167259       0.00474012
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.164916568250309
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               8
+ MD| Time [fs]                                                          8.000000
+ MD| Conserved quantity [hartree]                             0.667637999330E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.013332             0.016266
+ MD| Energy drift per atom [K]          -0.115552887053E+02  -0.986886273871E+01
+ MD| Potential energy [hartree]         -0.164916568250E+00  -0.492770019603E-01
+ MD| Kinetic energy [hartree]            0.231680368183E+00   0.116278893033E+00
+ MD| Temperature [K]                             384.035626           192.745021
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     299
+
+ --------------------------
+ MD STEP:            9 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -3.74669217      -5.77782539       3.65841903
+ MM_DIPOLE| Moment [Debye]         -9.52314070     -14.68576591       9.29877277
+ MM_DIPOLE| Derivative [a.u.]       0.00073792      -0.00157616       0.00484810
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.210396546860114
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               9
+ MD| Time [fs]                                                          9.000000
+ MD| Conserved quantity [hartree]                             0.666290259063E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.013423             0.015950
+ MD| Energy drift per atom [K]          -0.117215317555E+02  -0.100747148517E+02
+ MD| Potential energy [hartree]         -0.210396546860E+00  -0.671791736159E-01
+ MD| Kinetic energy [hartree]            0.277025572766E+00   0.134139635225E+00
+ MD| Temperature [K]                             459.200277           222.351161
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     299
+
+ --------------------------
+ MD STEP:           10 / 10
+ --------------------------
+
+ MM_DIPOLE| Dipole type                                   periodic (Berry phase)
+ MM_DIPOLE| Moment [a.u.]          -3.71651991      -5.82358267       3.82478830
+ MM_DIPOLE| Moment [Debye]         -9.44645046     -14.80206930       9.72164124
+ MM_DIPOLE| Derivative [a.u.]       0.00081238      -0.00142525       0.00485069
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]           -0.256753290205792
+
+ MD_VEL| Centre of mass motion (COM)
+ MD_VEL| VCOM [a.u.]              0.0000000000    -0.0000000000     0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                              10
+ MD| Time [fs]                                                         10.000000
+ MD| Conserved quantity [hartree]                             0.664883827636E-01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                      0.012576             0.015613
+ MD| Energy drift per atom [K]          -0.118950143292E+02  -0.102567447994E+02
+ MD| Potential energy [hartree]         -0.256753290206E+00  -0.861365852749E-01
+ MD| Kinetic energy [hartree]            0.323241672969E+00   0.153049839000E+00
+ MD| Temperature [K]                             535.808533           253.696898
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     299
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                             92     0.000     0.000     0.008     0.011
+ register_2d_local                    2     0.000     0.000     0.007     0.010
+ register_2d_l_bw_o_24_24_3           1     0.004     0.008     0.004     0.008
+ register_2d_l_fw_o_24_24_3           1     0.003     0.006     0.003     0.006
+ 2d_local                            44     0.000     0.000     0.001     0.001
+ register_1d_local                    2     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_24_24_3                   33     0.000     0.000     0.000     0.000
+ 1d_local                            44     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_46             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_46             1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_24_46                     33     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_24_24_3                   11     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_24_46                     11     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  4           0           0
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 299
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                1
+ MP_Bcast               22                 186549.
+ MP_Allreduce          276                    968.
+ MP_Sync                 1
+ MP_Alltoall            44                  35568.
+ MP_Wait               528
+ MP_ISend              440                   4147.
+ MP_IRecv              440                   4147.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ A. Heinecke, G. Henry, M. Hutchinson, H. Pabst.
+ Proceedings of Intl. Supercomputing Conference, 981-991 (2016).
+ LIBXSMM: Accelerating Small Matrix Multiplications by Runtime Code Generation.
+ https://doi.org/10.1109/SC.2016.83
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ A. Marek, V. Blum, R. Johanni, V. Havu, B. Lang, T. Auckenthaler, A. Heinecke, 
+ H. Bungartz, H. Lederer.
+ J. Phys. Condens. Matter 26, 213201 (2014).
+ The ELPA library: scalable parallel eigenvalue solutions for electronic 
+ structure theory and computational science.
+ https://doi.org/10.1088/0953-8984/26/21/213201
+
+ U. Essmann, L. Perera, M. L. Berkowitz, T. Darden, H. Lee, L. G. Pedersen.
+ J. Chem. Phys. 103, 8577-8593 (1995).
+ A smooth particle mesh Ewald method.
+ https://doi.org/10.1063/1.470117
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.006    0.008    0.233    0.234
+ qs_mol_dyn_low                       1  2.0    0.002    0.003    0.167    0.175
+ velocity_verlet                     10  3.0    0.001    0.001    0.121    0.133
+ md_write_output                     11  3.9    0.006    0.045    0.015    0.098
+ md_output                           10  3.0    0.000    0.000    0.015    0.094
+ mp_sum_dm                           52  4.8    0.080    0.092    0.080    0.092
+ update_particle_set                 20  4.0    0.000    0.000    0.077    0.089
+ fist_calc_energy_force              11  3.9    0.001    0.001    0.064    0.068
+ write_trajectory                    44  4.9    0.004    0.032    0.007    0.051
+ fist_create_force_env                1  2.0    0.000    0.000    0.036    0.037
+ fist_init                            1  3.0    0.000    0.000    0.036    0.037
+ spme_evaluate                       11  4.9    0.001    0.001    0.032    0.032
+ mp_sum_d                           468  2.8    0.021    0.028    0.021    0.028
+ topology_control                     1  4.0    0.000    0.000    0.020    0.027
+ mp_max_l                            34  2.8    0.016    0.023    0.016    0.023
+ parser_read_line                   624  7.4    0.000    0.000    0.014    0.020
+ parser_read_line_low                 2  8.5    0.000    0.001    0.014    0.020
+ broadcast_input_information          2  9.5    0.002    0.003    0.013    0.019
+ fist_init_subsys                     1  4.0    0.000    0.001    0.015    0.019
+ write_particle_coordinates          33  5.9    0.002    0.019    0.002    0.019
+ fft_wrap_pw1pw2                     44  5.9    0.000    0.000    0.016    0.018
+ fft_wrap_pw1pw2_10                  44  6.9    0.000    0.000    0.016    0.018
+ mp_bcast_am_src                      2 10.5    0.003    0.018    0.003    0.018
+ fft3d_ps                            44  7.9    0.001    0.001    0.015    0.018
+ ewald_pw_init                        1  5.0    0.000    0.000    0.012    0.017
+ connectivity_control                 1  5.0    0.000    0.000    0.011    0.017
+ pw_grid_create_extended              1  6.0    0.000    0.000    0.012    0.017
+ pw_grid_setup_internal               1  7.0    0.000    0.000    0.012    0.017
+ read_topology_psf                    1  6.0    0.003    0.008    0.011    0.016
+ mp_sum_l                            26  2.2    0.009    0.014    0.009    0.014
+ mp_max_i                           527  1.7    0.009    0.013    0.009    0.013
+ mp_bcast_iv_src                      2 10.5    0.003    0.012    0.003    0.012
+ mp_waitany                         440  7.9    0.008    0.012    0.008    0.012
+ list_control                        11  4.9    0.000    0.000    0.006    0.011
+ force_nonbond                       11  4.9    0.007    0.011    0.007    0.011
+ get_fft_scratch                     44  8.9    0.007    0.010    0.007    0.010
+ mp_max_d                            11  5.5    0.005    0.010    0.005    0.010
+ coordinate_control                   1  5.0    0.000    0.001    0.008    0.010
+ coordinate_control_READ_COORDI       1  6.0    0.000    0.000    0.008    0.010
+ read_coordinate_pdb                  1  7.0    0.002    0.003    0.008    0.010
+ transfer_pw2rs                      33  5.9    0.000    0.000    0.007    0.009
+ transfer_pw2rs_10                   33  6.9    0.001    0.001    0.007    0.009
+ mp_alltoall_z22v                    44  9.9    0.006    0.009    0.006    0.009
+ transfer_rs2pw                      11  5.9    0.000    0.000    0.005    0.009
+ transfer_rs2pw_10                   11  6.9    0.000    0.000    0.005    0.008
+ write_restart                       10  4.0    0.001    0.007    0.002    0.008
+ mp_bcast_i_src                       8 10.5    0.005    0.007    0.005    0.007
+ yz_to_x                             11  8.9    0.000    0.000    0.002    0.007
+ write_particle_distances             1  5.0    0.002    0.006    0.002    0.006
+ x_to_yz                             33  8.9    0.000    0.000    0.004    0.006
+ mp_maxloc_dv                       513  1.0    0.005    0.005    0.005    0.005
+ force_field_control                  1  4.0    0.000    0.000    0.001    0.005
+ force_field_pack                     1  5.0    0.000    0.000    0.001    0.005
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 67
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 11:52:31.392
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2login5
+ **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2286832
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
+                                           /39_gw_p44/0102_common_runs_speed/vsi
+                                           te_forces/cases/TIP4P_64_molecules/pu
+                                           ll_request/np8
